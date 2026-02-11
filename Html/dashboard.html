@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard - SkillBarter</title>
+  <title>Dashboard · SkillBarter – dark blue professional</title>
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
@@ -22,112 +22,57 @@
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   
   <style>
-    * {
+    /* ---------- UNIFIED DARK BLUE DESIGN SYSTEM (matches home/about/browse/login/register) ---------- */
+    body {
+      background: #f6fafe;
+      background-image: radial-gradient(circle at 10% 30%, rgba(15, 76, 129, 0.03) 0%, transparent 30%),
+                        radial-gradient(circle at 90% 70%, rgba(56, 189, 248, 0.03) 0%, transparent 30%);
       font-family: 'Inter', sans-serif;
     }
     
-    body {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      background-attachment: fixed;
-    }
-    
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    
-    ::-webkit-scrollbar-track {
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-    }
-    
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      border-radius: 10px;
-    }
-    
-    ::-webkit-scrollbar-thumb:hover {
-      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
-    }
-    
-    /* Glassmorphism */
-    .glass {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    /* Dark blue glass - matches platform */
+    .dark-glass {
+      background: rgba(11, 30, 51, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      box-shadow: 0 20px 40px -10px rgba(6, 17, 29, 0.3);
     }
     
     .glass-card {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.1);
       transition: all 0.3s ease;
     }
     
     .glass-card:hover {
-      background: rgba(255, 255, 255, 0.95);
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-      border-color: rgba(102, 126, 234, 0.5);
+      border-color: rgba(56, 189, 248, 0.3);
+      box-shadow: 0 20px 40px -10px rgba(15, 76, 129, 0.15);
     }
     
-    /* Gradient Text */
+    /* Gradient backgrounds - consistent blue theme */
+    .gradient-bg {
+      background: linear-gradient(145deg, #0f4c81, #0a3a63);
+    }
+    
+    .gradient-bg-hover:hover {
+      background: linear-gradient(145deg, #1a6a9f, #0f4c81);
+    }
+    
     .gradient-text {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(145deg, #0f4c81, #1e6a9f);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
     
-    /* Gradient Background */
-    .gradient-bg {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    }
-    
-    .gradient-bg-hover {
-      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
-    }
-    
-    /* Skill Tags */
-    .skill-tag {
-      background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
-      color: #4a5568;
-      padding: 0.5rem 1rem;
-      border-radius: 50px;
-      font-size: 0.875rem;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: all 0.3s ease;
-      border: 1px solid rgba(102, 126, 234, 0.2);
-    }
-    
-    .skill-tag:hover {
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: white;
-      transform: scale(1.05);
-      border-color: transparent;
-    }
-    
-    .skill-tag i {
-      color: #667eea;
-      transition: all 0.3s ease;
-    }
-    
-    .skill-tag:hover i {
-      color: white;
-    }
-    
-    /* Stat Cards */
+    /* Stat cards - dark blue theme */
     .stat-card {
       background: white;
-      border-radius: 20px;
+      border-radius: 1.5rem;
       padding: 1.5rem;
       transition: all 0.3s ease;
-      border: 1px solid rgba(102, 126, 234, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.1);
       position: relative;
       overflow: hidden;
     }
@@ -139,7 +84,7 @@
       left: 0;
       width: 100%;
       height: 4px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background: linear-gradient(145deg, #0f4c81, #1e6a9f);
       transform: scaleX(0);
       transition: transform 0.3s ease;
     }
@@ -149,90 +94,148 @@
     }
     
     .stat-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px rgba(102, 126, 234, 0.15);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -10px rgba(15, 76, 129, 0.2);
     }
     
-    /* Notification Badge */
-    .notification-badge {
-      position: absolute;
-      top: -8px;
-      right: -8px;
-      background: linear-gradient(135deg, #f56565 0%, #ed8936 100%);
-      color: white;
-      border-radius: 50px;
-      padding: 0.25rem 0.5rem;
-      font-size: 0.7rem;
-      font-weight: 600;
-      min-width: 20px;
-      text-align: center;
-    }
-    
-    /* Sidebar Navigation */
+    /* Sidebar navigation */
     .nav-item {
       position: relative;
-      overflow: hidden;
-    }
-    
-    .nav-item::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      height: 100%;
-      width: 4px;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      transform: scaleY(0);
-      transition: transform 0.3s ease;
-    }
-    
-    .nav-item:hover::before,
-    .nav-item.active::before {
-      transform: scaleY(1);
+      transition: all 0.3s ease;
+      border-radius: 0.75rem;
     }
     
     .nav-item.active {
-      background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);
-      color: #667eea;
+      background: linear-gradient(145deg, rgba(15, 76, 129, 0.1), rgba(30, 106, 159, 0.1));
+      color: #0f4c81;
+      border-left: 4px solid #0f4c81;
     }
     
-    /* Form Inputs */
-    .form-input {
+    .nav-item:hover:not(.active) {
+      background: rgba(56, 189, 248, 0.05);
+    }
+    
+    /* Skill tags */
+    .skill-tag {
+      background: rgba(15, 76, 129, 0.08);
+      color: #0f4c81;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       transition: all 0.3s ease;
-      border: 2px solid transparent;
-      background: #f7fafc;
+      border: 1px solid rgba(56, 189, 248, 0.2);
     }
     
-    .form-input:focus {
-      border-color: #667eea;
-      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-      background: white;
+    .skill-tag:hover {
+      background: #0f4c81;
+      color: white;
+      border-color: transparent;
     }
     
-    /* Exchange Cards */
+    .skill-tag:hover i {
+      color: white;
+    }
+    
+    /* Exchange cards */
     .exchange-card {
       background: white;
-      border-radius: 16px;
+      border-radius: 1.25rem;
       padding: 1.25rem;
       transition: all 0.3s ease;
       border-left: 4px solid transparent;
     }
     
     .exchange-card.active {
-      border-left-color: #48bb78;
+      border-left-color: #0f4c81;
     }
     
     .exchange-card.pending {
-      border-left-color: #ecc94b;
+      border-left-color: #eab308;
     }
     
     .exchange-card.completed {
-      border-left-color: #a0aec0;
+      border-left-color: #6b7280;
     }
     
     .exchange-card:hover {
+      background: #f8fafc;
+      transform: translateX(4px);
+    }
+    
+    /* Form inputs - consistent with login/register */
+    .dark-input {
+      background: rgba(26, 58, 79, 0.8);
+      border: 1px solid #1e4a6e;
+      color: white;
+      transition: all 0.25s ease;
+    }
+    .dark-input:hover {
+      border-color: #327194;
+      background: rgba(26, 58, 79, 0.95);
+    }
+    .dark-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+      outline: none;
+      background: #1a3a4f;
+    }
+    .dark-input::placeholder {
+      color: rgba(186, 230, 253, 0.5);
+    }
+    
+    .form-input {
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
       background: #f7fafc;
-      transform: translateX(5px);
+    }
+    .form-input:focus {
+      border-color: #0f4c81;
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.1);
+      background: white;
+    }
+    
+    /* Custom scrollbar - dark blue */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 76, 129, 0.05);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(145deg, #0f4c81, #1e6a9f);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(145deg, #1a6a9f, #0f4c81);
+    }
+    
+    /* Notification badge */
+    .notification-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #ef4444;
+      color: white;
+      border-radius: 50px;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      min-width: 20px;
+      text-align: center;
+      border: 2px solid white;
+    }
+    
+    /* Mobile menu */
+    .mobile-menu {
+      background: rgba(6, 17, 29, 0.98);
+      backdrop-filter: blur(12px);
+      border-left: 1px solid #1e3b5a;
     }
     
     /* Animations */
@@ -251,32 +254,14 @@
       animation: slideIn 0.5s ease forwards;
     }
     
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-    
-    .animate-pulse-slow {
-      animation: pulse 3s infinite;
-    }
-    
-    /* Loading Spinner */
-    .spinner {
-      border: 3px solid rgba(102, 126, 234, 0.1);
-      border-radius: 50%;
-      border-top: 3px solid #667eea;
-      width: 24px;
-      height: 24px;
-      animation: spin 1s linear infinite;
-    }
-    
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
+    /* Toast */
+    .toast-success {
+      background: rgba(11, 30, 51, 0.95);
+      border-left: 4px solid #0f4c81;
     }
   </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen antialiased">
 
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
@@ -284,32 +269,34 @@
   <!-- Main Dashboard Container -->
   <div class="flex h-screen">
     
-    <!-- ============ SIDEBAR ============ -->
+    <!-- ============ DESKTOP SIDEBAR - DARK BLUE GLASS ============ -->
     <div class="hidden md:flex md:flex-shrink-0">
       <div class="flex flex-col w-80">
-        <div class="flex flex-col h-0 flex-1 glass shadow-2xl">
+        <div class="flex flex-col h-0 flex-1 dark-glass shadow-2xl">
           <div class="flex-1 flex flex-col pt-8 pb-4 overflow-y-auto">
             
-            <!-- Logo -->
+            <!-- Logo - matches navbar style -->
             <div class="flex items-center justify-center px-6 mb-8">
-              <div class="text-3xl font-bold gradient-text flex items-center gap-3">
-                <i class="fas fa-handshake text-4xl" style="color: #667eea;"></i>
-                SkillBarter
+              <div class="text-3xl font-bold text-white flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-sky-600 to-sky-800 rounded-xl flex items-center justify-center shadow-lg">
+                  <i class="fas fa-arrows-spin text-white text-xl"></i>
+                </div>
+                <span class="tracking-tight">SkillBarter</span>
               </div>
             </div>
             
-            <!-- User Profile Card -->
+            <!-- User Profile Card - gradient blue -->
             <div id="sidebarProfile" class="mx-4 p-6 gradient-bg rounded-2xl shadow-lg text-white mb-8 relative overflow-hidden">
               <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-10 -mt-10"></div>
               <div class="absolute bottom-0 left-0 w-24 h-24 bg-white opacity-10 rounded-full -ml-10 -mb-10"></div>
               
               <div class="flex items-center space-x-4 relative z-10">
                 <div id="sidebarAvatar" class="w-16 h-16 bg-white bg-opacity-30 rounded-2xl flex items-center justify-center text-white text-2xl font-bold backdrop-blur-lg border-2 border-white border-opacity-50">
-                  <!-- Initials will go here -->
+                  <!-- Initials -->
                 </div>
                 <div class="flex-1">
-                  <h3 id="sidebarUserName" class="font-bold text-lg truncate">Loading...</h3>
-                  <p id="sidebarUserLevel" class="text-white text-opacity-90 text-sm flex items-center gap-1">
+                  <h3 id="sidebarUserName" class="font-bold text-lg truncate text-white">Loading...</h3>
+                  <p class="text-white text-opacity-90 text-sm flex items-center gap-1">
                     <i class="fas fa-circle text-xs text-green-300"></i> Active Member
                   </p>
                 </div>
@@ -318,104 +305,104 @@
               <div class="mt-4 pt-4 border-t border-white border-opacity-30 relative z-10">
                 <div class="flex justify-between text-white text-opacity-90 text-sm">
                   <span>Profile Completion</span>
-                  <span id="profileCompletion" class="font-bold">85%</span>
+                  <span id="profileCompletion" class="font-bold">0%</span>
                 </div>
                 <div class="w-full bg-white bg-opacity-30 rounded-full h-2 mt-2">
-                  <div id="profileProgress" class="bg-white rounded-full h-2" style="width: 85%"></div>
+                  <div id="profileProgress" class="bg-white rounded-full h-2" style="width: 0%"></div>
                 </div>
               </div>
             </div>
             
             <!-- Navigation Menu -->
             <div class="px-4 space-y-1">
-              <p class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Main</p>
+              <p class="px-4 text-xs font-semibold text-sky-200 uppercase tracking-wider mb-2">Main</p>
               
-              <a href="#" class="nav-item active flex items-center px-4 py-3 text-gray-700 rounded-xl transition-all duration-300" data-tab="dashboard">
+              <a href="#" class="nav-item active flex items-center px-4 py-3 text-white rounded-xl transition-all duration-300" data-tab="dashboard">
                 <div class="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center text-white mr-3">
                   <i class="fas fa-tachometer-alt text-sm"></i>
                 </div>
                 <span class="font-medium">Dashboard</span>
               </a>
               
-              <a href="#" class="nav-item flex items-center px-4 py-3 text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 rounded-xl transition-all duration-300" data-tab="browse">
-                <div class="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 mr-3">
+              <a href="#" class="nav-item flex items-center px-4 py-3 text-sky-100 hover:text-white rounded-xl transition-all duration-300" data-tab="browse">
+                <div class="w-8 h-8 bg-white bg-opacity-10 rounded-lg flex items-center justify-center text-sky-300 mr-3">
                   <i class="fas fa-search text-sm"></i>
                 </div>
                 <span class="font-medium">Browse Skills</span>
-                <span class="ml-auto bg-blue-600 text-white px-2 py-1 rounded-full text-xs">24+</span>
+                <span class="ml-auto bg-sky-600 text-white px-2 py-1 rounded-full text-xs">24+</span>
               </a>
               
-              <p class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mt-6 mb-2">Skills</p>
+              <p class="px-4 text-xs font-semibold text-sky-200 uppercase tracking-wider mt-6 mb-2">Skills</p>
               
-              <a href="#" class="nav-item flex items-center px-4 py-3 text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 rounded-xl transition-all duration-300" data-tab="mySkills">
-                <div class="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 mr-3">
+              <a href="#" class="nav-item flex items-center px-4 py-3 text-sky-100 hover:text-white rounded-xl transition-all duration-300" data-tab="mySkills">
+                <div class="w-8 h-8 bg-white bg-opacity-10 rounded-lg flex items-center justify-center text-sky-300 mr-3">
                   <i class="fas fa-code text-sm"></i>
                 </div>
                 <span class="font-medium">My Skills</span>
                 <span id="navSkillsCount" class="ml-auto bg-purple-600 text-white px-2 py-1 rounded-full text-xs">0</span>
               </a>
               
-              <a href="#" class="nav-item flex items-center px-4 py-3 text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 rounded-xl transition-all duration-300" data-tab="postSkill">
-                <div class="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 mr-3">
+              <a href="#" class="nav-item flex items-center px-4 py-3 text-sky-100 hover:text-white rounded-xl transition-all duration-300" data-tab="postSkill">
+                <div class="w-8 h-8 bg-white bg-opacity-10 rounded-lg flex items-center justify-center text-sky-300 mr-3">
                   <i class="fas fa-plus-circle text-sm"></i>
                 </div>
                 <span class="font-medium">Post a Skill</span>
               </a>
               
-              <a href="#" class="nav-item flex items-center px-4 py-3 text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 rounded-xl transition-all duration-300" data-tab="skillRequests">
-                <div class="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 mr-3">
+              <a href="#" class="nav-item flex items-center px-4 py-3 text-sky-100 hover:text-white rounded-xl transition-all duration-300" data-tab="skillRequests">
+                <div class="w-8 h-8 bg-white bg-opacity-10 rounded-lg flex items-center justify-center text-sky-300 mr-3">
                   <i class="fas fa-inbox text-sm"></i>
                 </div>
                 <span class="font-medium">Skill Requests</span>
-                <span id="navRequestsCount" class="ml-auto bg-red-500 text-white px-2 py-1 rounded-full text-xs">3</span>
+                <span id="navRequestsCount" class="ml-auto bg-red-500 text-white px-2 py-1 rounded-full text-xs">0</span>
               </a>
               
-              <p class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mt-6 mb-2">Exchange</p>
+              <p class="px-4 text-xs font-semibold text-sky-200 uppercase tracking-wider mt-6 mb-2">Exchange</p>
               
-              <a href="#" class="nav-item flex items-center px-4 py-3 text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 rounded-xl transition-all duration-300" data-tab="exchanges">
-                <div class="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 mr-3">
+              <a href="#" class="nav-item flex items-center px-4 py-3 text-sky-100 hover:text-white rounded-xl transition-all duration-300" data-tab="exchanges">
+                <div class="w-8 h-8 bg-white bg-opacity-10 rounded-lg flex items-center justify-center text-sky-300 mr-3">
                   <i class="fas fa-exchange-alt text-sm"></i>
                 </div>
                 <span class="font-medium">Exchanges</span>
                 <span id="navExchangesCount" class="ml-auto bg-green-600 text-white px-2 py-1 rounded-full text-xs">0</span>
               </a>
               
-              <a href="#" class="nav-item flex items-center px-4 py-3 text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 rounded-xl transition-all duration-300" data-tab="transactions">
-                <div class="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 mr-3">
+              <a href="#" class="nav-item flex items-center px-4 py-3 text-sky-100 hover:text-white rounded-xl transition-all duration-300" data-tab="transactions">
+                <div class="w-8 h-8 bg-white bg-opacity-10 rounded-lg flex items-center justify-center text-sky-300 mr-3">
                   <i class="fas fa-history text-sm"></i>
                 </div>
                 <span class="font-medium">Transactions</span>
               </a>
               
-              <p class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mt-6 mb-2">Community</p>
+              <p class="px-4 text-xs font-semibold text-sky-200 uppercase tracking-wider mt-6 mb-2">Community</p>
               
-              <a href="#" class="nav-item flex items-center px-4 py-3 text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 rounded-xl transition-all duration-300" data-tab="messages">
-                <div class="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 mr-3">
+              <a href="#" class="nav-item flex items-center px-4 py-3 text-sky-100 hover:text-white rounded-xl transition-all duration-300" data-tab="messages">
+                <div class="w-8 h-8 bg-white bg-opacity-10 rounded-lg flex items-center justify-center text-sky-300 mr-3">
                   <i class="fas fa-comments text-sm"></i>
                 </div>
                 <span class="font-medium">Messages</span>
-                <span class="ml-auto bg-red-500 text-white px-2 py-1 rounded-full text-xs">5</span>
+                <span class="ml-auto bg-red-500 text-white px-2 py-1 rounded-full text-xs">3</span>
               </a>
               
-              <a href="#" class="nav-item flex items-center px-4 py-3 text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 rounded-xl transition-all duration-300" data-tab="network">
-                <div class="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 mr-3">
+              <a href="#" class="nav-item flex items-center px-4 py-3 text-sky-100 hover:text-white rounded-xl transition-all duration-300" data-tab="network">
+                <div class="w-8 h-8 bg-white bg-opacity-10 rounded-lg flex items-center justify-center text-sky-300 mr-3">
                   <i class="fas fa-users text-sm"></i>
                 </div>
                 <span class="font-medium">My Network</span>
-                <span class="ml-auto bg-blue-600 text-white px-2 py-1 rounded-full text-xs">12</span>
+                <span class="ml-auto bg-sky-600 text-white px-2 py-1 rounded-full text-xs">12</span>
               </a>
               
-              <p class="px-4 text-xs font-semibold text-gray-500 uppercase tracking-wider mt-6 mb-2">Account</p>
+              <p class="px-4 text-xs font-semibold text-sky-200 uppercase tracking-wider mt-6 mb-2">Account</p>
               
-              <a href="#" class="nav-item flex items-center px-4 py-3 text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 rounded-xl transition-all duration-300" data-tab="profile">
-                <div class="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 mr-3">
+              <a href="#" class="nav-item flex items-center px-4 py-3 text-sky-100 hover:text-white rounded-xl transition-all duration-300" data-tab="profile">
+                <div class="w-8 h-8 bg-white bg-opacity-10 rounded-lg flex items-center justify-center text-sky-300 mr-3">
                   <i class="fas fa-user-circle text-sm"></i>
                 </div>
                 <span class="font-medium">Profile</span>
               </a>
               
-              <a href="#" class="nav-item flex items-center px-4 py-3 text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 rounded-xl transition-all duration-300" data-tab="settings">
-                <div class="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center text-gray-600 mr-3">
+              <a href="#" class="nav-item flex items-center px-4 py-3 text-sky-100 hover:text-white rounded-xl transition-all duration-300" data-tab="settings">
+                <div class="w-8 h-8 bg-white bg-opacity-10 rounded-lg flex items-center justify-center text-sky-300 mr-3">
                   <i class="fas fa-cog text-sm"></i>
                 </div>
                 <span class="font-medium">Settings</span>
@@ -424,7 +411,7 @@
             
             <!-- Logout Button -->
             <div class="mt-auto px-4 py-6">
-              <button id="logoutBtn" class="w-full flex items-center justify-center px-4 py-3 bg-gradient-to-r from-red-500 to-red-600 text-white rounded-xl hover:from-red-600 hover:to-red-700 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <button id="logoutBtn" class="w-full flex items-center justify-center px-4 py-3 bg-gradient-to-r from-sky-700 to-sky-900 text-white rounded-xl hover:from-sky-600 hover:to-sky-800 transition-all duration-300 shadow-lg">
                 <i class="fas fa-sign-out-alt mr-3"></i>
                 Logout
               </button>
@@ -434,51 +421,113 @@
       </div>
     </div>
     
+    <!-- ============ MOBILE MENU OVERLAY ============ -->
+    <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden" onclick="closeMobileMenu()">
+      <div class="absolute right-0 top-0 h-full w-80 mobile-menu p-6 shadow-2xl" onclick="event.stopPropagation()">
+        <div class="flex justify-between items-center mb-8">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-gradient-to-br from-sky-600 to-sky-800 rounded-lg flex items-center justify-center">
+              <i class="fas fa-arrows-spin text-white text-sm"></i>
+            </div>
+            <span class="text-white font-bold text-lg">SkillBarter</span>
+          </div>
+          <button onclick="closeMobileMenu()" class="text-white text-2xl hover:text-sky-300 transition-colors">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        
+        <!-- Mobile User Profile -->
+        <div class="gradient-bg rounded-2xl p-5 text-white mb-6 relative overflow-hidden">
+          <div class="flex items-center gap-3">
+            <div id="mobileAvatar" class="w-12 h-12 bg-white bg-opacity-30 rounded-xl flex items-center justify-center text-white text-xl font-bold backdrop-blur-lg">
+              <!-- Initials -->
+            </div>
+            <div>
+              <h3 id="mobileUserName" class="font-semibold text-white">Loading...</h3>
+              <p class="text-xs text-white/80 flex items-center gap-1">
+                <i class="fas fa-circle text-green-300 text-xs"></i> Active Member
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="flex flex-col space-y-1">
+          <a href="#" class="nav-item-mobile flex items-center px-4 py-3 text-white hover:bg-white/10 rounded-xl transition-all" data-tab="dashboard" onclick="switchTabMobile('dashboard'); closeMobileMenu()">
+            <i class="fas fa-tachometer-alt mr-3 w-5 text-sky-300"></i> Dashboard
+          </a>
+          <a href="#" class="nav-item-mobile flex items-center px-4 py-3 text-white hover:bg-white/10 rounded-xl transition-all" data-tab="browse" onclick="switchTabMobile('browse'); closeMobileMenu()">
+            <i class="fas fa-search mr-3 w-5 text-sky-300"></i> Browse Skills
+          </a>
+          <a href="#" class="nav-item-mobile flex items-center px-4 py-3 text-white hover:bg-white/10 rounded-xl transition-all" data-tab="mySkills" onclick="switchTabMobile('mySkills'); closeMobileMenu()">
+            <i class="fas fa-code mr-3 w-5 text-sky-300"></i> My Skills
+          </a>
+          <a href="#" class="nav-item-mobile flex items-center px-4 py-3 text-white hover:bg-white/10 rounded-xl transition-all" data-tab="postSkill" onclick="switchTabMobile('postSkill'); closeMobileMenu()">
+            <i class="fas fa-plus-circle mr-3 w-5 text-sky-300"></i> Post a Skill
+          </a>
+          <a href="#" class="nav-item-mobile flex items-center px-4 py-3 text-white hover:bg-white/10 rounded-xl transition-all" data-tab="exchanges" onclick="switchTabMobile('exchanges'); closeMobileMenu()">
+            <i class="fas fa-exchange-alt mr-3 w-5 text-sky-300"></i> Exchanges
+          </a>
+          <a href="#" class="nav-item-mobile flex items-center px-4 py-3 text-white hover:bg-white/10 rounded-xl transition-all" data-tab="profile" onclick="switchTabMobile('profile'); closeMobileMenu()">
+            <i class="fas fa-user-circle mr-3 w-5 text-sky-300"></i> Profile
+          </a>
+          <a href="#" class="nav-item-mobile flex items-center px-4 py-3 text-white hover:bg-white/10 rounded-xl transition-all" data-tab="settings" onclick="switchTabMobile('settings'); closeMobileMenu()">
+            <i class="fas fa-cog mr-3 w-5 text-sky-300"></i> Settings
+          </a>
+          
+          <div class="pt-6 mt-6 border-t border-sky-800/60">
+            <button id="mobileLogoutBtn" class="w-full flex items-center justify-center px-4 py-3 bg-gradient-to-r from-red-700 to-red-800 text-white rounded-xl hover:from-red-600 hover:to-red-700 transition-all duration-300" onclick="handleLogout()">
+              <i class="fas fa-sign-out-alt mr-3"></i> Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
     <!-- ============ MAIN CONTENT AREA ============ -->
     <div class="flex flex-col flex-1 overflow-hidden">
       
-      <!-- Top Navigation Bar -->
-      <nav class="glass shadow-lg border-b border-gray-200 sticky top-0 z-30">
+      <!-- Top Navigation Bar - dark blue glass -->
+      <nav class="dark-glass shadow-lg border-b border-sky-800/30 sticky top-0 z-30">
         <div class="px-6 py-3">
           <div class="flex justify-between items-center">
             
-            <!-- Mobile Menu Button -->
-            <button class="md:hidden text-gray-600 hover:text-blue-600 p-2 rounded-lg hover:bg-gray-100">
+            <!-- Mobile Menu Button - FIXED: Now works! -->
+            <button id="mobileMenuBtn" class="md:hidden text-white hover:text-sky-300 p-2 rounded-lg hover:bg-white/10 transition-colors">
               <i class="fas fa-bars text-xl"></i>
             </button>
             
-            <!-- Search Bar -->
+            <!-- Search Bar - dark theme -->
             <div class="flex-1 max-w-2xl mx-8">
               <div class="relative group">
-                <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 group-focus-within:text-blue-600 transition-colors"></i>
+                <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-sky-400 group-focus-within:text-sky-300 transition-colors"></i>
                 <input type="text" id="globalSearch" placeholder="Search for skills, people, or services..." 
-                       class="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-transparent bg-gray-50 focus:bg-white transition-all">
+                       class="w-full pl-12 pr-4 py-3 dark-input rounded-full placeholder:text-sky-200/60 focus:ring-2 focus:ring-sky-400 transition-all">
               </div>
             </div>
             
             <!-- Right Navigation Icons -->
             <div class="flex items-center space-x-3">
-              <button class="relative p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all duration-300">
+              <button class="relative p-2 text-sky-300 hover:text-white hover:bg-white/10 rounded-xl transition-all duration-300">
                 <i class="fas fa-bell text-xl"></i>
                 <span class="notification-badge">8</span>
               </button>
               
-              <button class="relative p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all duration-300">
+              <button class="relative p-2 text-sky-300 hover:text-white hover:bg-white/10 rounded-xl transition-all duration-300">
                 <i class="fas fa-envelope text-xl"></i>
                 <span class="notification-badge">5</span>
               </button>
               
-              <div class="border-l border-gray-300 h-8 mx-2"></div>
+              <div class="border-l border-sky-700/60 h-8 mx-2"></div>
               
               <!-- User Menu -->
               <div class="flex items-center space-x-3">
                 <div id="navAvatar" class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-md">
-                  <!-- Initials will go here -->
+                  <!-- Initials -->
                 </div>
                 <div class="hidden lg:block">
-                  <p id="navUserName" class="font-semibold text-gray-800 text-sm">Loading...</p>
-                  <p class="text-xs text-gray-500 flex items-center gap-1">
-                    <i class="fas fa-circle text-green-500 text-xs"></i> Online
+                  <p id="navUserName" class="font-semibold text-white text-sm">Loading...</p>
+                  <p class="text-xs text-sky-300 flex items-center gap-1">
+                    <i class="fas fa-circle text-green-400 text-xs"></i> Online
                   </p>
                 </div>
               </div>
@@ -488,22 +537,22 @@
       </nav>
       
       <!-- ============ DYNAMIC CONTENT AREA ============ -->
-      <main class="flex-1 overflow-y-auto bg-gradient-to-br from-blue-50 via-white to-purple-50 p-6 lg:p-8">
+      <main class="flex-1 overflow-y-auto bg-gradient-to-br from-[#f6fafe] via-white to-[#f0f9ff] p-6 lg:p-8">
         
         <!-- ===== DASHBOARD TAB ===== -->
         <div id="dashboardTab" class="tab-content space-y-8">
           
-          <!-- Welcome Banner -->
+          <!-- Welcome Banner - gradient blue -->
           <div id="welcomeBanner" class="gradient-bg rounded-3xl p-8 text-white shadow-xl relative overflow-hidden" data-aos="fade-up">
             <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full -mr-20 -mt-20"></div>
             <div class="absolute bottom-0 left-0 w-48 h-48 bg-white opacity-10 rounded-full -ml-20 -mb-20"></div>
             
             <div class="relative z-10">
               <h1 id="welcomeGreeting" class="text-3xl lg:text-4xl font-bold mb-2">Welcome back, User! 👋</h1>
-              <p class="text-white text-opacity-90 text-lg max-w-2xl">Your skill exchange journey continues. You have <span id="welcomeStats" class="font-bold">3 active exchanges</span> and <span id="welcomeSkills" class="font-bold">5 skills posted</span>.</p>
+              <p class="text-white text-opacity-90 text-lg max-w-2xl">Your skill exchange journey continues. You have <span id="welcomeStats" class="font-bold">0 active exchanges</span> and <span id="welcomeSkills" class="font-bold">0 skills posted</span>.</p>
               
               <div class="flex flex-wrap gap-4 mt-6">
-                <button class="px-6 py-3 bg-white text-purple-700 rounded-xl font-semibold hover:shadow-xl transition-all duration-300 flex items-center gap-2 view-tab" data-tab="postSkill">
+                <button class="px-6 py-3 bg-white text-[#0f4c81] rounded-xl font-semibold hover:shadow-xl transition-all duration-300 flex items-center gap-2 view-tab" data-tab="postSkill">
                   <i class="fas fa-plus-circle"></i>
                   Post New Skill
                 </button>
@@ -523,7 +572,7 @@
                   <p class="text-gray-500 text-sm font-medium">My Skills</p>
                   <p id="statTotalSkills" class="text-3xl font-bold text-gray-800 mt-2">0</p>
                   <p class="text-green-600 text-sm mt-2 flex items-center">
-                    <i class="fas fa-arrow-up mr-1"></i> +2 this week
+                    <i class="fas fa-arrow-up mr-1"></i> Active
                   </p>
                 </div>
                 <div class="w-12 h-12 gradient-bg rounded-2xl flex items-center justify-center text-white text-xl shadow-lg">
@@ -538,10 +587,10 @@
                   <p class="text-gray-500 text-sm font-medium">Active Exchanges</p>
                   <p id="statActiveExchanges" class="text-3xl font-bold text-gray-800 mt-2">0</p>
                   <p class="text-green-600 text-sm mt-2 flex items-center">
-                    <i class="fas fa-arrow-up mr-1"></i> +3 this month
+                    <i class="fas fa-arrow-up mr-1"></i> In progress
                   </p>
                 </div>
-                <div class="w-12 h-12 bg-green-500 rounded-2xl flex items-center justify-center text-white text-xl shadow-lg">
+                <div class="w-12 h-12 bg-sky-600 rounded-2xl flex items-center justify-center text-white text-xl shadow-lg">
                   <i class="fas fa-exchange-alt"></i>
                 </div>
               </div>
@@ -556,7 +605,7 @@
                     <i class="fas fa-arrow-up mr-1"></i> +450 this month
                   </p>
                 </div>
-                <div class="w-12 h-12 bg-yellow-500 rounded-2xl flex items-center justify-center text-white text-xl shadow-lg">
+                <div class="w-12 h-12 bg-amber-600 rounded-2xl flex items-center justify-center text-white text-xl shadow-lg">
                   <i class="fas fa-coins"></i>
                 </div>
               </div>
@@ -571,7 +620,7 @@
                     <i class="fas fa-arrow-up mr-1"></i> +5 this month
                   </p>
                 </div>
-                <div class="w-12 h-12 bg-purple-500 rounded-2xl flex items-center justify-center text-white text-xl shadow-lg">
+                <div class="w-12 h-12 bg-purple-600 rounded-2xl flex items-center justify-center text-white text-xl shadow-lg">
                   <i class="fas fa-users"></i>
                 </div>
               </div>
@@ -588,21 +637,16 @@
               <div class="glass-card rounded-2xl p-6" data-aos="fade-up">
                 <div class="flex justify-between items-center mb-6">
                   <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
-                    <i class="fas fa-exchange-alt text-green-600"></i>
+                    <i class="fas fa-exchange-alt text-sky-600"></i>
                     Active Exchanges
                   </h3>
-                  <a href="#" class="text-sm text-blue-600 hover:underline font-medium view-tab" data-tab="exchanges">
+                  <a href="#" class="text-sm text-sky-600 hover:underline font-medium view-tab" data-tab="exchanges">
                     View All <i class="fas fa-arrow-right ml-1"></i>
                   </a>
                 </div>
                 
                 <div id="activeExchangesList" class="space-y-4">
                   <!-- Active exchanges will be populated here -->
-                  <div class="text-center py-8 text-gray-500">
-                    <i class="fas fa-exchange-alt text-4xl mb-3 text-gray-400"></i>
-                    <p>No active exchanges yet</p>
-                    <button class="mt-3 text-blue-600 hover:underline text-sm view-tab" data-tab="browse">Browse skills to start exchanging →</button>
-                  </div>
                 </div>
               </div>
               
@@ -610,20 +654,16 @@
               <div class="glass-card rounded-2xl p-6" data-aos="fade-up">
                 <div class="flex justify-between items-center mb-6">
                   <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
-                    <i class="fas fa-history text-blue-600"></i>
+                    <i class="fas fa-history text-sky-600"></i>
                     Recent Activity
                   </h3>
-                  <a href="#" class="text-sm text-blue-600 hover:underline font-medium">
+                  <a href="#" class="text-sm text-sky-600 hover:underline font-medium">
                     View All <i class="fas fa-arrow-right ml-1"></i>
                   </a>
                 </div>
                 
                 <div id="activityFeed" class="space-y-4">
                   <!-- Activity will be populated here -->
-                  <div class="text-center py-8 text-gray-500">
-                    <i class="fas fa-history text-4xl mb-3 text-gray-400"></i>
-                    <p>No recent activity</p>
-                  </div>
                 </div>
               </div>
               
@@ -634,17 +674,13 @@
                     <i class="fas fa-code text-purple-600"></i>
                     My Skills
                   </h3>
-                  <a href="#" class="text-sm text-blue-600 hover:underline font-medium view-tab" data-tab="mySkills">
+                  <a href="#" class="text-sm text-sky-600 hover:underline font-medium view-tab" data-tab="mySkills">
                     Manage Skills <i class="fas fa-arrow-right ml-1"></i>
                   </a>
                 </div>
                 
                 <div id="skillsPreviewContainer" class="flex flex-wrap gap-2">
                   <!-- Skills will be populated here -->
-                  <div class="text-center py-4 w-full text-gray-500">
-                    <p>No skills added yet</p>
-                    <button class="mt-2 text-blue-600 hover:underline text-sm view-tab" data-tab="postSkill">Add your first skill →</button>
-                  </div>
                 </div>
               </div>
             </div>
@@ -655,23 +691,19 @@
               <!-- Skill Recommendations -->
               <div class="glass-card rounded-2xl p-6" data-aos="fade-up">
                 <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
-                  <i class="fas fa-lightbulb text-yellow-500"></i>
+                  <i class="fas fa-lightbulb text-amber-500"></i>
                   Recommended For You
                 </h3>
                 
                 <div id="recommendationsList" class="space-y-3">
                   <!-- Recommendations will be populated here -->
-                  <div class="text-center py-6 text-gray-500">
-                    <i class="fas fa-lightbulb text-3xl mb-2 text-gray-400"></i>
-                    <p class="text-sm">Add skills to get recommendations</p>
-                  </div>
                 </div>
               </div>
               
               <!-- Upcoming Sessions -->
               <div class="glass-card rounded-2xl p-6" data-aos="fade-up">
                 <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
-                  <i class="fas fa-calendar-alt text-blue-600"></i>
+                  <i class="fas fa-calendar-alt text-sky-600"></i>
                   Upcoming Sessions
                 </h3>
                 
@@ -686,46 +718,46 @@
               <!-- Top Barterers -->
               <div class="glass-card rounded-2xl p-6" data-aos="fade-up">
                 <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
-                  <i class="fas fa-trophy text-yellow-500"></i>
+                  <i class="fas fa-trophy text-amber-500"></i>
                   Top Barterers
                 </h3>
                 
                 <div class="space-y-4">
                   <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-gradient-to-r from-yellow-400 to-yellow-600 rounded-xl flex items-center justify-center text-white font-bold">
+                    <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center text-white font-bold">
                       JD
                     </div>
                     <div class="flex-1">
                       <p class="font-semibold text-gray-800">John Doe</p>
                       <p class="text-xs text-gray-500">45 exchanges</p>
                     </div>
-                    <span class="text-yellow-500 text-sm">⭐ 4.9</span>
+                    <span class="text-amber-500 text-sm">⭐ 4.9</span>
                   </div>
                   
                   <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-gradient-to-r from-gray-400 to-gray-600 rounded-xl flex items-center justify-center text-white font-bold">
+                    <div class="w-10 h-10 bg-sky-700 rounded-xl flex items-center justify-center text-white font-bold">
                       SJ
                     </div>
                     <div class="flex-1">
                       <p class="font-semibold text-gray-800">Sarah Johnson</p>
                       <p class="text-xs text-gray-500">38 exchanges</p>
                     </div>
-                    <span class="text-yellow-500 text-sm">⭐ 4.8</span>
+                    <span class="text-amber-500 text-sm">⭐ 4.8</span>
                   </div>
                   
                   <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-gradient-to-r from-amber-400 to-amber-600 rounded-xl flex items-center justify-center text-white font-bold">
+                    <div class="w-10 h-10 bg-purple-700 rounded-xl flex items-center justify-center text-white font-bold">
                       MC
                     </div>
                     <div class="flex-1">
                       <p class="font-semibold text-gray-800">Michael Chen</p>
                       <p class="text-xs text-gray-500">32 exchanges</p>
                     </div>
-                    <span class="text-yellow-500 text-sm">⭐ 4.7</span>
+                    <span class="text-amber-500 text-sm">⭐ 4.7</span>
                   </div>
                 </div>
                 
-                <button class="w-full mt-4 px-4 py-2 border border-blue-600 text-blue-600 rounded-xl hover:bg-blue-50 transition-all duration-300 text-sm font-medium view-tab" data-tab="network">
+                <button class="w-full mt-4 px-4 py-2 border border-sky-600 text-sky-600 rounded-xl hover:bg-sky-50 transition-all duration-300 text-sm font-medium view-tab" data-tab="network">
                   View All
                 </button>
               </div>
@@ -737,7 +769,7 @@
         <div id="browseTab" class="tab-content hidden space-y-6">
           <div class="glass-card rounded-2xl p-6">
             <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
-              <i class="fas fa-search text-blue-600"></i>
+              <i class="fas fa-search text-sky-600"></i>
               Browse Skills
             </h2>
             
@@ -745,7 +777,7 @@
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
-                <select id="browseCategory" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-transparent">
+                <select id="browseCategory" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-sky-400 focus:border-transparent">
                   <option value="">All Categories</option>
                   <option value="Web Development">Web Development</option>
                   <option value="Design">Design</option>
@@ -758,7 +790,7 @@
               
               <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">Level</label>
-                <select id="browseLevel" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-transparent">
+                <select id="browseLevel" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-sky-400 focus:border-transparent">
                   <option value="">All Levels</option>
                   <option value="Beginner">Beginner</option>
                   <option value="Intermediate">Intermediate</option>
@@ -768,17 +800,8 @@
               </div>
               
               <div>
-                <label class="block text-sm font-medium text-gray-700 mb-2">Location</label>
-                <select id="browseLocation" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-transparent">
-                  <option value="">Any Location</option>
-                  <option value="Remote">Remote</option>
-                  <option value="Local">Local</option>
-                </select>
-              </div>
-              
-              <div>
                 <label class="block text-sm font-medium text-gray-700 mb-2">Sort By</label>
-                <select id="browseSort" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-transparent">
+                <select id="browseSort" class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-sky-400 focus:border-transparent">
                   <option value="recent">Most Recent</option>
                   <option value="popular">Most Popular</option>
                   <option value="rating">Highest Rated</option>
@@ -789,11 +812,6 @@
             <!-- Skills Grid -->
             <div id="browseSkillsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               <!-- Skills will be populated here -->
-              <div class="col-span-full text-center py-12">
-                <i class="fas fa-search text-5xl text-gray-300 mb-4"></i>
-                <h3 class="text-xl font-semibold text-gray-700 mb-2">No skills found</h3>
-                <p class="text-gray-500">Try adjusting your filters</p>
-              </div>
             </div>
           </div>
         </div>
@@ -803,7 +821,7 @@
           <div class="glass-card rounded-2xl p-6">
             <div class="flex justify-between items-center mb-8">
               <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-3">
-                <i class="fas fa-code text-blue-600"></i>
+                <i class="fas fa-code text-sky-600"></i>
                 My Skills
               </h2>
               <button class="px-6 py-3 gradient-bg text-white rounded-xl hover:shadow-lg transition-all duration-300 flex items-center gap-2 view-tab" data-tab="postSkill">
@@ -823,7 +841,7 @@
         <div id="postSkillTab" class="tab-content hidden">
           <div class="glass-card rounded-2xl p-6 lg:p-8">
             <h2 class="text-2xl font-bold text-gray-800 mb-8 flex items-center gap-3">
-              <i class="fas fa-plus-circle text-green-600"></i>
+              <i class="fas fa-plus-circle text-sky-600"></i>
               Post a New Skill
             </h2>
             
@@ -834,14 +852,14 @@
                     Skill Name <span class="text-red-500">*</span>
                   </label>
                   <input type="text" id="skillName" placeholder="e.g., Web Development, Graphic Design" 
-                         class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-transparent form-input" required>
+                         class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-sky-400 focus:border-transparent form-input" required>
                 </div>
                 
                 <div>
                   <label class="block text-sm font-semibold text-gray-700 mb-2">
                     Category <span class="text-red-500">*</span>
                   </label>
-                  <select id="skillCategory" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-transparent form-input" required>
+                  <select id="skillCategory" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-sky-400 focus:border-transparent form-input" required>
                     <option value="">Select a category</option>
                     <option value="Web Development">Web Development</option>
                     <option value="Mobile Development">Mobile Development</option>
@@ -849,13 +867,7 @@
                     <option value="Graphic Design">Graphic Design</option>
                     <option value="Digital Marketing">Digital Marketing</option>
                     <option value="Content Writing">Content Writing</option>
-                    <option value="Copywriting">Copywriting</option>
-                    <option value="SEO">SEO</option>
                     <option value="Data Science">Data Science</option>
-                    <option value="Machine Learning">Machine Learning</option>
-                    <option value="Photography">Photography</option>
-                    <option value="Video Editing">Video Editing</option>
-                    <option value="Music Production">Music Production</option>
                     <option value="Language Tutoring">Language Tutoring</option>
                     <option value="Business Consulting">Business Consulting</option>
                     <option value="Other">Other</option>
@@ -866,12 +878,12 @@
                   <label class="block text-sm font-semibold text-gray-700 mb-2">
                     Proficiency Level <span class="text-red-500">*</span>
                   </label>
-                  <select id="skillLevel" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-transparent form-input" required>
+                  <select id="skillLevel" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-sky-400 focus:border-transparent form-input" required>
                     <option value="">Select level</option>
-                    <option value="Beginner">Beginner - Just starting out</option>
-                    <option value="Intermediate">Intermediate - Some experience</option>
-                    <option value="Advanced">Advanced - Highly skilled</option>
-                    <option value="Expert">Expert - Professional level</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                    <option value="Expert">Expert</option>
                   </select>
                 </div>
                 
@@ -879,13 +891,11 @@
                   <label class="block text-sm font-semibold text-gray-700 mb-2">
                     Exchange For <span class="text-red-500">*</span>
                   </label>
-                  <select id="skillExchangeFor" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-transparent form-input" required>
+                  <select id="skillExchangeFor" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-sky-400 focus:border-transparent form-input" required>
                     <option value="">What do you want in exchange?</option>
                     <option value="Any Skill">Any Skill</option>
                     <option value="Web Development">Web Development</option>
-                    <option value="Mobile Development">Mobile Development</option>
                     <option value="UI/UX Design">UI/UX Design</option>
-                    <option value="Graphic Design">Graphic Design</option>
                     <option value="Digital Marketing">Digital Marketing</option>
                     <option value="Content Writing">Content Writing</option>
                     <option value="Other">Other</option>
@@ -897,8 +907,8 @@
                 <label class="block text-sm font-semibold text-gray-700 mb-2">
                   Description <span class="text-red-500">*</span>
                 </label>
-                <textarea id="skillDescription" rows="5" placeholder="Describe your skill in detail. What can you offer? What's your experience level? What tools/technologies do you use?" 
-                          class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-transparent form-input" required></textarea>
+                <textarea id="skillDescription" rows="5" placeholder="Describe your skill in detail. What can you offer? What's your experience level?" 
+                          class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-sky-400 focus:border-transparent form-input" required></textarea>
               </div>
               
               <div>
@@ -907,24 +917,20 @@
                 </label>
                 <div class="flex flex-wrap gap-4">
                   <label class="flex items-center gap-2">
-                    <input type="checkbox" id="availWeekdays" value="Weekdays" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                    <input type="checkbox" id="availWeekdays" value="Weekdays" class="w-4 h-4 text-sky-600 rounded focus:ring-sky-500">
                     <span class="text-sm text-gray-700">Weekdays</span>
                   </label>
                   <label class="flex items-center gap-2">
-                    <input type="checkbox" id="availWeekends" value="Weekends" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                    <input type="checkbox" id="availWeekends" value="Weekends" class="w-4 h-4 text-sky-600 rounded focus:ring-sky-500">
                     <span class="text-sm text-gray-700">Weekends</span>
                   </label>
                   <label class="flex items-center gap-2">
-                    <input type="checkbox" id="availEvenings" value="Evenings" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                    <input type="checkbox" id="availEvenings" value="Evenings" class="w-4 h-4 text-sky-600 rounded focus:ring-sky-500">
                     <span class="text-sm text-gray-700">Evenings</span>
                   </label>
                   <label class="flex items-center gap-2">
-                    <input type="checkbox" id="availRemote" value="Remote" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
+                    <input type="checkbox" id="availRemote" value="Remote" class="w-4 h-4 text-sky-600 rounded focus:ring-sky-500">
                     <span class="text-sm text-gray-700">Remote</span>
-                  </label>
-                  <label class="flex items-center gap-2">
-                    <input type="checkbox" id="availInPerson" value="In Person" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
-                    <span class="text-sm text-gray-700">In Person</span>
                   </label>
                 </div>
               </div>
@@ -946,17 +952,12 @@
         <div id="skillRequestsTab" class="tab-content hidden">
           <div class="glass-card rounded-2xl p-6">
             <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
-              <i class="fas fa-inbox text-blue-600"></i>
+              <i class="fas fa-inbox text-sky-600"></i>
               Skill Requests
             </h2>
             
             <div id="requestsList" class="space-y-4">
               <!-- Requests will be populated here -->
-              <div class="text-center py-12">
-                <i class="fas fa-inbox text-5xl text-gray-300 mb-4"></i>
-                <h3 class="text-xl font-semibold text-gray-700 mb-2">No pending requests</h3>
-                <p class="text-gray-500">When someone requests your skills, they'll appear here</p>
-              </div>
             </div>
           </div>
         </div>
@@ -966,12 +967,12 @@
           <div class="glass-card rounded-2xl p-6">
             <div class="flex justify-between items-center mb-6">
               <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-3">
-                <i class="fas fa-exchange-alt text-green-600"></i>
+                <i class="fas fa-exchange-alt text-sky-600"></i>
                 My Exchanges
               </h2>
               
               <div class="flex gap-2">
-                <button class="exchange-filter-btn px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-medium" data-status="all">
+                <button class="exchange-filter-btn px-4 py-2 bg-sky-600 text-white rounded-xl text-sm font-medium" data-status="all">
                   All
                 </button>
                 <button class="exchange-filter-btn px-4 py-2 bg-gray-100 text-gray-700 rounded-xl text-sm font-medium hover:bg-gray-200" data-status="active">
@@ -988,14 +989,6 @@
             
             <div id="exchangesList" class="space-y-4">
               <!-- Exchanges will be populated here -->
-              <div class="text-center py-12">
-                <i class="fas fa-exchange-alt text-5xl text-gray-300 mb-4"></i>
-                <h3 class="text-xl font-semibold text-gray-700 mb-2">No exchanges yet</h3>
-                <p class="text-gray-500">Start browsing skills to find your first exchange partner!</p>
-                <button class="mt-4 px-6 py-3 gradient-bg text-white rounded-xl hover:shadow-lg transition-all duration-300 view-tab" data-tab="browse">
-                  Browse Skills
-                </button>
-              </div>
             </div>
           </div>
         </div>
@@ -1004,17 +997,12 @@
         <div id="transactionsTab" class="tab-content hidden">
           <div class="glass-card rounded-2xl p-6">
             <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
-              <i class="fas fa-history text-blue-600"></i>
+              <i class="fas fa-history text-sky-600"></i>
               Transaction History
             </h2>
             
             <div id="transactionsList" class="space-y-4">
               <!-- Transactions will be populated here -->
-              <div class="text-center py-12">
-                <i class="fas fa-history text-5xl text-gray-300 mb-4"></i>
-                <h3 class="text-xl font-semibold text-gray-700 mb-2">No transactions yet</h3>
-                <p class="text-gray-500">Your completed exchanges will appear here</p>
-              </div>
             </div>
           </div>
         </div>
@@ -1023,15 +1011,14 @@
         <div id="messagesTab" class="tab-content hidden">
           <div class="glass-card rounded-2xl p-6">
             <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
-              <i class="fas fa-comments text-blue-600"></i>
+              <i class="fas fa-comments text-sky-600"></i>
               Messages
             </h2>
             
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <!-- Conversations List -->
               <div class="lg:col-span-1 border-r border-gray-200 pr-4">
                 <div class="space-y-3">
-                  <div class="p-3 bg-blue-50 rounded-xl cursor-pointer">
+                  <div class="p-3 bg-sky-50 rounded-xl cursor-pointer">
                     <div class="flex items-center gap-3">
                       <div class="w-10 h-10 gradient-bg rounded-xl flex items-center justify-center text-white font-bold">
                         SJ
@@ -1044,24 +1031,9 @@
                     </div>
                     <p class="text-sm text-gray-600 mt-2 truncate">Hi! I'm interested in your React skills...</p>
                   </div>
-                  
-                  <div class="p-3 hover:bg-gray-50 rounded-xl cursor-pointer">
-                    <div class="flex items-center gap-3">
-                      <div class="w-10 h-10 bg-gray-200 rounded-xl flex items-center justify-center text-gray-700 font-bold">
-                        MC
-                      </div>
-                      <div class="flex-1">
-                        <p class="font-semibold text-gray-800">Michael Chen</p>
-                        <p class="text-xs text-gray-500">UI/UX Design</p>
-                      </div>
-                      <span class="text-xs text-gray-500">2h</span>
-                    </div>
-                    <p class="text-sm text-gray-600 mt-2 truncate">Thanks for the feedback on my design...</p>
-                  </div>
                 </div>
               </div>
               
-              <!-- Message Thread -->
               <div class="lg:col-span-2">
                 <div class="text-center py-12">
                   <i class="fas fa-comments text-5xl text-gray-300 mb-4"></i>
@@ -1076,12 +1048,11 @@
         <div id="networkTab" class="tab-content hidden">
           <div class="glass-card rounded-2xl p-6">
             <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
-              <i class="fas fa-users text-blue-600"></i>
+              <i class="fas fa-users text-sky-600"></i>
               My Network
             </h2>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <!-- Network connections will be populated here -->
               <div class="text-center py-12 col-span-full">
                 <i class="fas fa-users text-5xl text-gray-300 mb-4"></i>
                 <h3 class="text-xl font-semibold text-gray-700 mb-2">Build your network</h3>
@@ -1098,7 +1069,7 @@
         <div id="profileTab" class="tab-content hidden">
           <div class="glass-card rounded-2xl p-6 lg:p-8">
             <h2 class="text-2xl font-bold text-gray-800 mb-8 flex items-center gap-3">
-              <i class="fas fa-user-circle text-blue-600"></i>
+              <i class="fas fa-user-circle text-sky-600"></i>
               My Profile
             </h2>
             
@@ -1110,7 +1081,7 @@
                   <div class="absolute bottom-0 left-0 w-24 h-24 bg-white opacity-10 rounded-full -ml-10 -mb-10"></div>
                   
                   <div id="profileAvatar" class="w-24 h-24 bg-white bg-opacity-30 rounded-2xl mx-auto flex items-center justify-center text-white text-3xl font-bold backdrop-blur-lg border-4 border-white border-opacity-50 mb-4">
-                    <!-- Initials will go here -->
+                    <!-- Initials -->
                   </div>
                   
                   <h3 id="profileName" class="text-xl font-bold mb-1">Loading...</h3>
@@ -1141,23 +1112,23 @@
                 <form id="profileEditForm" class="space-y-6">
                   <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
-                    <input type="text" id="profileNameInput" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-transparent form-input">
+                    <input type="text" id="profileNameInput" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-sky-400 focus:border-transparent form-input">
                   </div>
                   
                   <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
-                    <input type="email" id="profileEmailInput" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-transparent form-input">
+                    <input type="email" id="profileEmailInput" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-sky-400 focus:border-transparent form-input">
                   </div>
                   
                   <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Location</label>
-                    <input type="text" id="profileLocationInput" placeholder="City, Country" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-transparent form-input">
+                    <input type="text" id="profileLocationInput" placeholder="City, Country" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-sky-400 focus:border-transparent form-input">
                   </div>
                   
                   <div>
                     <label class="block text-sm font-semibold text-gray-700 mb-2">Bio</label>
                     <textarea id="profileBioInput" rows="4" placeholder="Tell others about yourself, your skills, and what you're looking to learn..." 
-                              class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-transparent form-input"></textarea>
+                              class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-sky-400 focus:border-transparent form-input"></textarea>
                   </div>
                   
                   <div class="flex gap-4">
@@ -1176,41 +1147,31 @@
         <div id="settingsTab" class="tab-content hidden">
           <div class="glass-card rounded-2xl p-6">
             <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3">
-              <i class="fas fa-cog text-blue-600"></i>
+              <i class="fas fa-cog text-sky-600"></i>
               Settings
             </h2>
             
             <div class="space-y-6">
-              <!-- Notification Settings -->
               <div class="border-b border-gray-200 pb-6">
                 <h3 class="text-lg font-semibold text-gray-800 mb-4">Notifications</h3>
                 <div class="space-y-3">
                   <label class="flex items-center justify-between">
                     <span class="text-gray-700">Email notifications</span>
-                    <input type="checkbox" checked class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+                    <input type="checkbox" checked class="w-5 h-5 text-sky-600 rounded focus:ring-sky-500">
                   </label>
                   <label class="flex items-center justify-between">
                     <span class="text-gray-700">Push notifications</span>
-                    <input type="checkbox" checked class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
-                  </label>
-                  <label class="flex items-center justify-between">
-                    <span class="text-gray-700">Exchange updates</span>
-                    <input type="checkbox" checked class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+                    <input type="checkbox" checked class="w-5 h-5 text-sky-600 rounded focus:ring-sky-500">
                   </label>
                 </div>
               </div>
               
-              <!-- Privacy Settings -->
               <div class="border-b border-gray-200 pb-6">
                 <h3 class="text-lg font-semibold text-gray-800 mb-4">Privacy</h3>
                 <div class="space-y-3">
                   <label class="flex items-center justify-between">
                     <span class="text-gray-700">Show profile to everyone</span>
-                    <input type="checkbox" checked class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
-                  </label>
-                  <label class="flex items-center justify-between">
-                    <span class="text-gray-700">Show email address</span>
-                    <input type="checkbox" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+                    <input type="checkbox" checked class="w-5 h-5 text-sky-600 rounded focus:ring-sky-500">
                   </label>
                 </div>
               </div>
@@ -1228,8 +1189,8 @@
 
   <script>
     // ============================================
-    // SKILLBARTER DASHBOARD - COMPLETE FUNCTIONALITY
-    // Professional Edition v1.0
+    // SKILLBARTER DASHBOARD - DARK BLUE PROFESSIONAL
+    // Complete CRUD Operations - Mobile Menu Fixed
     // ============================================
 
     // Initialize AOS
@@ -1245,10 +1206,10 @@
       const toastId = 'toast-' + Date.now();
       
       const colors = {
-        success: 'bg-gradient-to-r from-green-600 to-green-700',
-        error: 'bg-gradient-to-r from-red-600 to-red-700',
-        info: 'bg-gradient-to-r from-blue-600 to-blue-700',
-        warning: 'bg-gradient-to-r from-yellow-600 to-yellow-700'
+        success: 'bg-gradient-to-r from-sky-700 to-sky-900',
+        error: 'bg-gradient-to-r from-red-700 to-red-900',
+        info: 'bg-gradient-to-r from-blue-700 to-blue-900',
+        warning: 'bg-gradient-to-r from-amber-700 to-amber-900'
       };
       
       const icons = {
@@ -1260,7 +1221,7 @@
       
       const toast = document.createElement('div');
       toast.id = toastId;
-      toast.className = `${colors[type]} text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 transform transition-all duration-500 translate-x-full opacity-0`;
+      toast.className = `${colors[type]} text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 transform transition-all duration-500 translate-x-full opacity-0 border border-white/10`;
       toast.innerHTML = `
         <i class="fas ${icons[type]} text-xl"></i>
         <span class="font-medium">${message}</span>
@@ -1271,12 +1232,10 @@
       
       container.appendChild(toast);
       
-      // Animate in
       setTimeout(() => {
         toast.classList.remove('translate-x-full', 'opacity-0');
       }, 10);
       
-      // Remove after duration
       setTimeout(() => {
         toast.classList.add('translate-x-full', 'opacity-0');
         setTimeout(() => toast.remove(), 500);
@@ -1302,13 +1261,13 @@
       window.location.href = 'login.html';
     }
 
-    // Initialize user data
+    // Initialize user data with CRUD operations
     const initializeUserData = () => {
-      // Skills
+      // Skills - CREATE default if not exists
       if (!localStorage.getItem(STORAGE_KEYS.SKILLS(currentUser.id))) {
         const defaultSkills = [
           {
-            id: 1,
+            id: Date.now() + 1,
             name: 'Web Development',
             category: 'Web Development',
             level: 'Advanced',
@@ -1320,7 +1279,7 @@
             availability: ['Weekdays', 'Evenings', 'Remote']
           },
           {
-            id: 2,
+            id: Date.now() + 2,
             name: 'JavaScript',
             category: 'Web Development',
             level: 'Advanced',
@@ -1335,11 +1294,11 @@
         localStorage.setItem(STORAGE_KEYS.SKILLS(currentUser.id), JSON.stringify(defaultSkills));
       }
 
-      // Exchanges
+      // Exchanges - READ default
       if (!localStorage.getItem(STORAGE_KEYS.EXCHANGES(currentUser.id))) {
         const defaultExchanges = [
           {
-            id: 1,
+            id: Date.now() + 1,
             skill: 'Web Development',
             partner: 'Sarah Johnson',
             partnerAvatar: 'SJ',
@@ -1349,7 +1308,7 @@
             rating: null
           },
           {
-            id: 2,
+            id: Date.now() + 2,
             skill: 'JavaScript',
             partner: 'Michael Chen',
             partnerAvatar: 'MC',
@@ -1357,16 +1316,6 @@
             date: new Date(Date.now() - 172800000).toISOString(),
             message: 'Requesting help with React hooks',
             rating: null
-          },
-          {
-            id: 3,
-            skill: 'Web Development',
-            partner: 'Emma Wilson',
-            partnerAvatar: 'EW',
-            status: 'completed',
-            date: new Date(Date.now() - 259200000).toISOString(),
-            message: 'Completed full-stack tutorial exchange',
-            rating: 5
           }
         ];
         localStorage.setItem(STORAGE_KEYS.EXCHANGES(currentUser.id), JSON.stringify(defaultExchanges));
@@ -1376,25 +1325,18 @@
       if (!localStorage.getItem(STORAGE_KEYS.ACTIVITY(currentUser.id))) {
         const defaultActivity = [
           {
-            id: 1,
+            id: Date.now() + 1,
             action: 'Posted new skill: Web Development',
             time: '2 hours ago',
             icon: 'fa-plus-circle',
-            color: 'text-green-600'
+            color: 'text-sky-600'
           },
           {
-            id: 2,
+            id: Date.now() + 2,
             action: 'Started exchange with Sarah Johnson',
             time: 'Yesterday',
             icon: 'fa-exchange-alt',
-            color: 'text-blue-600'
-          },
-          {
-            id: 3,
-            action: 'Completed exchange with Emma Wilson',
-            time: '2 days ago',
-            icon: 'fa-check-circle',
-            color: 'text-purple-600'
+            color: 'text-sky-600'
           }
         ];
         localStorage.setItem(STORAGE_KEYS.ACTIVITY(currentUser.id), JSON.stringify(defaultActivity));
@@ -1404,21 +1346,12 @@
       if (!localStorage.getItem(STORAGE_KEYS.REQUESTS(currentUser.id))) {
         const defaultRequests = [
           {
-            id: 1,
+            id: Date.now() + 1,
             skill: 'Web Development',
             requester: 'Alex Thompson',
             requesterAvatar: 'AT',
             message: 'Hi! I see you\'re an expert in React. I\'d love to exchange my UI/UX skills for some React mentoring.',
             date: new Date().toISOString(),
-            status: 'pending'
-          },
-          {
-            id: 2,
-            skill: 'JavaScript',
-            requester: 'Lisa Park',
-            requesterAvatar: 'LP',
-            message: 'I need help with async JavaScript. I can teach you Python in exchange!',
-            date: new Date(Date.now() - 86400000).toISOString(),
             status: 'pending'
           }
         ];
@@ -1428,7 +1361,7 @@
       // Bio
       if (!localStorage.getItem(STORAGE_KEYS.BIO(currentUser.id))) {
         localStorage.setItem(STORAGE_KEYS.BIO(currentUser.id), 
-          'Passionate full-stack developer with 5 years of experience. Love teaching and learning new technologies. Looking to exchange web development skills for design or Python knowledge!');
+          'Passionate full-stack developer with 5 years of experience. Love teaching and learning new technologies.');
       }
     };
 
@@ -1441,32 +1374,64 @@
     let userRequests = JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS(currentUser.id)) || '[]');
     let userBio = localStorage.getItem(STORAGE_KEYS.BIO(currentUser.id)) || '';
 
+    // ============ MOBILE MENU FUNCTIONS - FIXED ============
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+
+    window.openMobileMenu = function() {
+      mobileMenuOverlay.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      
+      // Update mobile profile info
+      const initials = currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+      document.getElementById('mobileAvatar').innerHTML = initials;
+      document.getElementById('mobileUserName').innerHTML = currentUser.name;
+    };
+
+    window.closeMobileMenu = function() {
+      mobileMenuOverlay.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    };
+
+    // Mobile menu button click
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', openMobileMenu);
+    }
+
+    // Mobile tab switching
+    window.switchTabMobile = function(tabId) {
+      switchTab(tabId);
+    };
+
+    // Mobile logout
+    window.handleLogout = function() {
+      showToast('Logged out successfully', 'success');
+      setTimeout(() => {
+        localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+        window.location.href = 'index.html';
+      }, 1500);
+    };
+
     // ============ TAB NAVIGATION ============
     const switchTab = (tabId) => {
-      // Hide all tabs
       document.querySelectorAll('.tab-content').forEach(tab => {
         tab.classList.add('hidden');
       });
       
-      // Show selected tab
       const selectedTab = document.getElementById(tabId + 'Tab');
       if (selectedTab) {
         selectedTab.classList.remove('hidden');
       }
       
-      // Update navigation active states
       document.querySelectorAll('.nav-item').forEach(nav => {
-        nav.classList.remove('active');
-        nav.classList.remove('bg-gradient-to-r', 'from-blue-50', 'to-purple-50');
+        nav.classList.remove('active', 'bg-gradient-to-r', 'from-blue-50', 'to-purple-50');
       });
       
       const activeNav = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
       if (activeNav) {
         activeNav.classList.add('active');
-        activeNav.classList.add('bg-gradient-to-r', 'from-blue-50', 'to-purple-50');
       }
       
-      // Refresh tab content
       refreshTabContent(tabId);
     };
 
@@ -1495,7 +1460,6 @@
 
     // ============ DASHBOARD UPDATES ============
     const updateDashboard = () => {
-      // Update welcome banner
       const hour = new Date().getHours();
       let greeting = hour < 12 ? 'Good Morning' : hour < 18 ? 'Good Afternoon' : 'Good Evening';
       
@@ -1503,27 +1467,18 @@
       document.getElementById('welcomeStats').innerHTML = `${userExchanges.filter(e => e.status === 'active').length} active exchanges`;
       document.getElementById('welcomeSkills').innerHTML = `${userSkills.length} skills posted`;
       
-      // Update stats
       document.getElementById('statTotalSkills').innerHTML = userSkills.length;
       document.getElementById('statActiveExchanges').innerHTML = userExchanges.filter(e => e.status === 'active').length;
       document.getElementById('statCredits').innerHTML = '2,450';
       document.getElementById('statNetwork').innerHTML = '28';
       
-      // Update nav counts
       document.getElementById('navSkillsCount').innerHTML = userSkills.length;
       document.getElementById('navExchangesCount').innerHTML = userExchanges.filter(e => ['active', 'pending'].includes(e.status)).length;
       document.getElementById('navRequestsCount').innerHTML = userRequests.length;
       
-      // Display active exchanges
       displayActiveExchanges();
-      
-      // Display activity
       displayActivity();
-      
-      // Display skills preview
       displaySkillsPreview();
-      
-      // Display recommendations
       displayRecommendations();
     };
 
@@ -1536,7 +1491,7 @@
           <div class="text-center py-8 text-gray-500">
             <i class="fas fa-exchange-alt text-4xl mb-3 text-gray-400"></i>
             <p>No active exchanges yet</p>
-            <button class="mt-3 text-blue-600 hover:underline text-sm view-tab" data-tab="browse">Browse skills to start exchanging →</button>
+            <button class="mt-3 text-sky-600 hover:underline text-sm view-tab" data-tab="browse">Browse skills to start exchanging →</button>
           </div>
         `;
         return;
@@ -1545,7 +1500,7 @@
       container.innerHTML = activeExchanges.map(exchange => `
         <div class="flex items-center justify-between p-4 bg-white rounded-xl hover:shadow-md transition-all duration-300">
           <div class="flex items-center gap-3">
-            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center text-green-600">
+            <div class="w-10 h-10 bg-sky-100 rounded-xl flex items-center justify-center text-sky-600">
               <i class="fas fa-exchange-alt"></i>
             </div>
             <div>
@@ -1555,20 +1510,26 @@
           </div>
           <div class="text-right">
             <span class="text-xs text-gray-500">${new Date(exchange.date).toLocaleDateString()}</span>
-            <span class="block text-xs text-green-600 font-medium mt-1">Active</span>
+            <span class="block text-xs text-sky-600 font-medium mt-1">Active</span>
           </div>
         </div>
       `).join('');
       
-      // Re-attach event listeners
-      document.querySelectorAll('.view-tab').forEach(link => {
-        link.addEventListener('click', function(e) {
-          e.preventDefault();
-          const tabId = this.dataset.tab;
-          switchTab(tabId);
-        });
+      // Reattach view-tab listeners
+      document.querySelectorAll('.view-tab').forEach(el => {
+        el.removeEventListener('click', handleViewTabClick);
+        el.addEventListener('click', handleViewTabClick);
       });
     };
+
+    // View tab click handler
+    function handleViewTabClick(e) {
+      e.preventDefault();
+      const tabId = this.dataset.tab;
+      if (tabId) {
+        switchTab(tabId);
+      }
+    }
 
     const displayActivity = () => {
       const container = document.getElementById('activityFeed');
@@ -1585,7 +1546,7 @@
       
       container.innerHTML = userActivity.slice(0, 5).map(activity => `
         <div class="flex items-start gap-4 p-4 bg-white rounded-xl hover:shadow-md transition-all duration-300">
-          <div class="w-10 h-10 bg-gradient-to-br from-blue-100 to-purple-100 rounded-xl flex items-center justify-center ${activity.color}">
+          <div class="w-10 h-10 bg-sky-100 rounded-xl flex items-center justify-center text-sky-600">
             <i class="fas ${activity.icon}"></i>
           </div>
           <div class="flex-1">
@@ -1604,7 +1565,7 @@
         container.innerHTML = `
           <div class="text-center py-4 w-full text-gray-500">
             <p>No skills added yet</p>
-            <button class="mt-2 text-blue-600 hover:underline text-sm view-tab" data-tab="postSkill">Add your first skill →</button>
+            <button class="mt-2 text-sky-600 hover:underline text-sm view-tab" data-tab="postSkill">Add your first skill →</button>
           </div>
         `;
         return;
@@ -1614,7 +1575,7 @@
         <span class="skill-tag">
           <i class="fas fa-tag"></i>
           ${skill.name}
-          <span class="ml-1 text-xs px-2 py-1 bg-blue-100 text-blue-800 rounded-full">${skill.level}</span>
+          <span class="ml-1 text-xs px-2 py-1 bg-sky-100 text-sky-800 rounded-full">${skill.level}</span>
         </span>
       `).join('');
     };
@@ -1624,9 +1585,7 @@
       
       const recommendations = [
         { skill: 'UI/UX Design', match: '95%', users: 12, icon: 'fa-paint-brush', level: 'Advanced' },
-        { skill: 'Python', match: '88%', users: 8, icon: 'fa-code', level: 'Intermediate' },
-        { skill: 'Digital Marketing', match: '82%', users: 15, icon: 'fa-chart-line', level: 'Beginner' },
-        { skill: 'React Native', match: '79%', users: 6, icon: 'fa-mobile-alt', level: 'Advanced' }
+        { skill: 'Python', match: '88%', users: 8, icon: 'fa-code', level: 'Intermediate' }
       ];
       
       container.innerHTML = recommendations.map(rec => `
@@ -1641,24 +1600,13 @@
             </div>
           </div>
           <div class="text-right">
-            <span class="text-green-600 font-bold text-sm">${rec.match}</span>
-            <button class="block text-xs text-blue-600 hover:underline mt-1 request-skill" data-skill="${rec.skill}">
-              Request
-            </button>
+            <span class="text-sky-600 font-bold text-sm">${rec.match}</span>
           </div>
         </div>
       `).join('');
-      
-      // Add request handlers
-      document.querySelectorAll('.request-skill').forEach(btn => {
-        btn.addEventListener('click', function() {
-          const skill = this.dataset.skill;
-          showToast(`Request sent for ${skill}!`, 'success');
-        });
-      });
     };
 
-    // ============ MY SKILLS ============
+    // ============ MY SKILLS - CRUD: READ ============
     const displayMySkills = () => {
       const container = document.getElementById('mySkillsGrid');
       
@@ -1690,36 +1638,37 @@
           <h3 class="font-bold text-lg text-gray-800 mb-2">${skill.name}</h3>
           <p class="text-sm text-gray-600 mb-3 line-clamp-2">${skill.description || 'No description provided'}</p>
           <div class="flex flex-wrap gap-2 mb-3">
-            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-semibold">${skill.level}</span>
+            <span class="px-3 py-1 bg-sky-100 text-sky-800 rounded-full text-xs font-semibold">${skill.level}</span>
             <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-semibold">${skill.category}</span>
           </div>
           <div class="flex justify-between items-center text-sm">
             <span class="text-gray-500"><i class="fas fa-exchange-alt mr-1"></i> ${skill.exchanges || 0} exchanges</span>
-            <span class="text-yellow-500">⭐ ${skill.rating || 'New'}</span>
+            <span class="text-amber-500">⭐ ${skill.rating || 'New'}</span>
           </div>
         </div>
       `).join('');
       
-      // Add delete handlers
+      // CRUD: DELETE
       document.querySelectorAll('.delete-skill').forEach(btn => {
-        btn.addEventListener('click', function() {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
           const skillId = parseInt(this.dataset.id);
           deleteSkill(skillId);
         });
       });
     };
 
+    // CRUD: DELETE
     const deleteSkill = (skillId) => {
       userSkills = userSkills.filter(s => s.id !== skillId);
       localStorage.setItem(STORAGE_KEYS.SKILLS(currentUser.id), JSON.stringify(userSkills));
       
       displayMySkills();
       updateDashboard();
-      
       showToast('Skill removed successfully', 'success');
     };
 
-    // ============ POST SKILL ============
+    // ============ POST SKILL - CRUD: CREATE ============
     document.getElementById('postSkillForm').addEventListener('submit', function(e) {
       e.preventDefault();
       
@@ -1729,13 +1678,11 @@
       const exchangeFor = document.getElementById('skillExchangeFor').value;
       const description = document.getElementById('skillDescription').value.trim();
       
-      // Get availability
       const availability = [];
       if (document.getElementById('availWeekdays').checked) availability.push('Weekdays');
       if (document.getElementById('availWeekends').checked) availability.push('Weekends');
       if (document.getElementById('availEvenings').checked) availability.push('Evenings');
       if (document.getElementById('availRemote').checked) availability.push('Remote');
-      if (document.getElementById('availInPerson').checked) availability.push('In Person');
       
       const newSkill = {
         id: Date.now(),
@@ -1753,24 +1700,19 @@
       userSkills.push(newSkill);
       localStorage.setItem(STORAGE_KEYS.SKILLS(currentUser.id), JSON.stringify(userSkills));
       
-      // Add activity
       const activity = {
         id: Date.now(),
         action: `Posted new skill: ${skillName}`,
         time: 'Just now',
         icon: 'fa-plus-circle',
-        color: 'text-green-600'
+        color: 'text-sky-600'
       };
       
       userActivity.unshift(activity);
       localStorage.setItem(STORAGE_KEYS.ACTIVITY(currentUser.id), JSON.stringify(userActivity));
       
-      // Reset form
       this.reset();
-      
-      // Switch to my skills tab
       switchTab('mySkills');
-      
       showToast('✓ Skill posted successfully!', 'success');
     });
 
@@ -1783,7 +1725,6 @@
     const displayBrowseSkills = () => {
       const container = document.getElementById('browseSkillsGrid');
       
-      // Get all skills from all users (simulated)
       const allSkills = [
         {
           id: 101,
@@ -1793,7 +1734,7 @@
           category: 'Design',
           rating: 4.9,
           exchanges: 45,
-          description: 'Expert in Figma, Adobe XD, and user research. Can help with mobile and web app designs.'
+          description: 'Expert in Figma, Adobe XD, and user research.'
         },
         {
           id: 102,
@@ -1803,7 +1744,7 @@
           category: 'Marketing',
           rating: 4.7,
           exchanges: 28,
-          description: 'SEO, social media marketing, and content strategy. Worked with 20+ brands.'
+          description: 'SEO, social media marketing, and content strategy.'
         },
         {
           id: 103,
@@ -1813,17 +1754,7 @@
           category: 'Data Science',
           rating: 4.8,
           exchanges: 32,
-          description: 'Data analysis, machine learning, and backend development. 5+ years experience.'
-        },
-        {
-          id: 104,
-          name: 'Content Writing',
-          user: 'Alex Thompson',
-          level: 'Expert',
-          category: 'Writing',
-          rating: 5.0,
-          exchanges: 56,
-          description: 'B2B content, blog posts, and technical writing. Published in major tech publications.'
+          description: 'Data analysis, machine learning, and backend development.'
         }
       ];
       
@@ -1835,7 +1766,7 @@
             </div>
             <div>
               <p class="font-semibold text-gray-800">${skill.user}</p>
-              <p class="text-xs text-gray-500"><i class="fas fa-star text-yellow-500 mr-1"></i> ${skill.rating} (${skill.exchanges} exchanges)</p>
+              <p class="text-xs text-gray-500"><i class="fas fa-star text-amber-500 mr-1"></i> ${skill.rating} (${skill.exchanges} exchanges)</p>
             </div>
           </div>
           
@@ -1843,19 +1774,19 @@
           <p class="text-sm text-gray-600 mb-3 line-clamp-2">${skill.description}</p>
           
           <div class="flex flex-wrap gap-2 mb-4">
-            <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-semibold">${skill.level}</span>
+            <span class="px-3 py-1 bg-sky-100 text-sky-800 rounded-full text-xs font-semibold">${skill.level}</span>
             <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-semibold">${skill.category}</span>
           </div>
           
-          <button class="w-full px-4 py-2 border border-blue-600 text-blue-600 rounded-xl hover:bg-blue-600 hover:text-white transition-all duration-300 font-medium request-exchange" data-skill="${skill.name}" data-user="${skill.user}">
+          <button class="w-full px-4 py-2 border border-sky-600 text-sky-600 rounded-xl hover:bg-sky-600 hover:text-white transition-all duration-300 font-medium request-exchange" data-skill="${skill.name}" data-user="${skill.user}">
             Request Exchange
           </button>
         </div>
       `).join('');
       
-      // Add request handlers
       document.querySelectorAll('.request-exchange').forEach(btn => {
-        btn.addEventListener('click', function() {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
           const skill = this.dataset.skill;
           const user = this.dataset.user;
           showToast(`Exchange request sent to ${user} for ${skill}!`, 'success');
@@ -1899,8 +1830,8 @@
               </div>
             </div>
             <span class="px-3 py-1 rounded-full text-xs font-semibold capitalize
-              ${exchange.status === 'active' ? 'bg-green-100 text-green-800' : 
-                exchange.status === 'pending' ? 'bg-yellow-100 text-yellow-800' : 
+              ${exchange.status === 'active' ? 'bg-sky-100 text-sky-800' : 
+                exchange.status === 'pending' ? 'bg-amber-100 text-amber-800' : 
                 'bg-gray-100 text-gray-800'}">
               ${exchange.status}
             </span>
@@ -1908,7 +1839,6 @@
           <p class="text-gray-700 text-sm mb-3">${exchange.message}</p>
           <div class="flex justify-between items-center text-xs text-gray-500">
             <span><i class="fas fa-calendar mr-1"></i> ${new Date(exchange.date).toLocaleDateString()}</span>
-            ${exchange.rating ? `<span><i class="fas fa-star text-yellow-500 mr-1"></i> ${exchange.rating}/5</span>` : ''}
           </div>
         </div>
       `).join('');
@@ -1916,20 +1846,21 @@
 
     // Exchange filter buttons
     document.querySelectorAll('.exchange-filter-btn').forEach(btn => {
-      btn.addEventListener('click', function() {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
         document.querySelectorAll('.exchange-filter-btn').forEach(b => {
-          b.classList.remove('bg-blue-600', 'text-white');
+          b.classList.remove('bg-sky-600', 'text-white');
           b.classList.add('bg-gray-100', 'text-gray-700');
         });
         this.classList.remove('bg-gray-100', 'text-gray-700');
-        this.classList.add('bg-blue-600', 'text-white');
+        this.classList.add('bg-sky-600', 'text-white');
         
         const status = this.dataset.status;
         displayExchanges(status);
       });
     });
 
-    // ============ SKILL REQUESTS ============
+    // ============ SKILL REQUESTS - CRUD: READ, UPDATE ============
     const displaySkillRequests = () => {
       const container = document.getElementById('requestsList');
       
@@ -1957,13 +1888,13 @@
                 <p class="text-xs text-gray-500 mt-1">${new Date(request.date).toLocaleDateString()}</p>
               </div>
             </div>
-            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-semibold">
+            <span class="px-3 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-semibold">
               Pending
             </span>
           </div>
           <p class="text-gray-700 mb-4">"${request.message}"</p>
           <div class="flex gap-3">
-            <button class="px-4 py-2 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-all duration-300 text-sm font-medium accept-request" data-id="${request.id}">
+            <button class="px-4 py-2 bg-sky-600 text-white rounded-xl hover:bg-sky-700 transition-all duration-300 text-sm font-medium accept-request" data-id="${request.id}">
               <i class="fas fa-check mr-1"></i> Accept
             </button>
             <button class="px-4 py-2 bg-red-600 text-white rounded-xl hover:bg-red-700 transition-all duration-300 text-sm font-medium decline-request" data-id="${request.id}">
@@ -1973,26 +1904,27 @@
         </div>
       `).join('');
       
-      // Add request handlers
       document.querySelectorAll('.accept-request').forEach(btn => {
-        btn.addEventListener('click', function() {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
           const requestId = parseInt(this.dataset.id);
           acceptRequest(requestId);
         });
       });
       
       document.querySelectorAll('.decline-request').forEach(btn => {
-        btn.addEventListener('click', function() {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
           const requestId = parseInt(this.dataset.id);
           declineRequest(requestId);
         });
       });
     };
 
+    // CRUD: UPDATE - Accept request
     const acceptRequest = (requestId) => {
       const request = userRequests.find(r => r.id === requestId);
       if (request) {
-        // Create new exchange
         const newExchange = {
           id: Date.now(),
           skill: request.skill,
@@ -2007,17 +1939,15 @@
         userExchanges.push(newExchange);
         localStorage.setItem(STORAGE_KEYS.EXCHANGES(currentUser.id), JSON.stringify(userExchanges));
         
-        // Remove request
         userRequests = userRequests.filter(r => r.id !== requestId);
         localStorage.setItem(STORAGE_KEYS.REQUESTS(currentUser.id), JSON.stringify(userRequests));
         
-        // Add activity
         const activity = {
           id: Date.now(),
           action: `Accepted exchange request from ${request.requester} for ${request.skill}`,
           time: 'Just now',
           icon: 'fa-check-circle',
-          color: 'text-green-600'
+          color: 'text-sky-600'
         };
         
         userActivity.unshift(activity);
@@ -2028,6 +1958,7 @@
       }
     };
 
+    // CRUD: DELETE - Decline request
     const declineRequest = (requestId) => {
       userRequests = userRequests.filter(r => r.id !== requestId);
       localStorage.setItem(STORAGE_KEYS.REQUESTS(currentUser.id), JSON.stringify(userRequests));
@@ -2035,7 +1966,7 @@
       showToast('Request declined', 'info');
     };
 
-    // ============ PROFILE ============
+    // ============ PROFILE - CRUD: UPDATE ============
     const loadProfileData = () => {
       const initials = currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
       
@@ -2053,7 +1984,7 @@
       document.getElementById('profileBioInput').value = userBio;
     };
 
-    // Save profile
+    // CRUD: UPDATE - Save profile
     document.getElementById('profileEditForm').addEventListener('submit', function(e) {
       e.preventDefault();
       
@@ -2065,7 +1996,6 @@
       localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentUser));
       localStorage.setItem(STORAGE_KEYS.BIO(currentUser.id), userBio);
       
-      // Update UI
       loadProfileData();
       updateSidebarProfile();
       
@@ -2081,14 +2011,13 @@
       document.getElementById('navAvatar').innerHTML = initials;
       document.getElementById('navUserName').innerHTML = currentUser.name;
       
-      // Profile completion
       const completion = calculateProfileCompletion();
       document.getElementById('profileCompletion').innerHTML = completion + '%';
       document.getElementById('profileProgress').style.width = completion + '%';
     };
 
     const calculateProfileCompletion = () => {
-      let score = 50; // Base score
+      let score = 50;
       if (currentUser.name && currentUser.name !== 'User') score += 10;
       if (currentUser.location) score += 10;
       if (userBio && userBio.length > 20) score += 10;
@@ -2099,23 +2028,12 @@
 
     // ============ LOGOUT ============
     document.getElementById('logoutBtn').addEventListener('click', function() {
-      showToast('Logged out successfully', 'success');
-      
-      setTimeout(() => {
-        localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
-        window.location.href = 'index.html';
-      }, 1500);
+      handleLogout();
     });
 
-    // ============ VIEW TAB EVENT LISTENERS ============
+    // ============ EVENT LISTENERS ============
     document.querySelectorAll('.nav-item, .view-tab').forEach(element => {
-      element.addEventListener('click', function(e) {
-        e.preventDefault();
-        const tabId = this.dataset.tab;
-        if (tabId) {
-          switchTab(tabId);
-        }
-      });
+      element.addEventListener('click', handleViewTabClick);
     });
 
     // ============ GLOBAL SEARCH ============
@@ -2129,7 +2047,14 @@
       }
     });
 
-    // ============ INITIALIZE DASHBOARD ============
+    // ============ CLOSE MOBILE MENU ON ESCAPE ============
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeMobileMenu();
+      }
+    });
+
+    // ============ INITIALIZE ============
     const initDashboard = () => {
       updateSidebarProfile();
       switchTab('dashboard');
