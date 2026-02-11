@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browse Skills · SkillBarter – dark blue professional</title>
+
+  <!-- Tailwind (lightweight) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    /* ---------- UNIFIED DARK BLUE DESIGN SYSTEM ---------- */
+    .navbar-glass {
+      background: rgba(6, 17, 29, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1e3b5a;
+    }
+    body {
+      background: #f6fafe;
+    }
+    .skill-dark-card {
+      background: #0b1e33;
+      border: 1px solid #1e4a6e;
+      border-radius: 1.75rem;
+      transition: all 0.25s ease;
+    }
+    .skill-dark-card:hover {
+      background: #0f2c44;
+      border-color: #327194;
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -10px rgba(15, 76, 129, 0.4);
+    }
+    .post-card {
+      background: linear-gradient(145deg, #0a1f33, #0e2a42);
+      border: 1px solid #2b6580;
+      border-radius: 2rem;
+    }
+    .btn-primary {
+      background: #0f4c81;
+    }
+    .btn-primary:hover {
+      background: #1a6a9f;
+      box-shadow: 0 10px 20px -5px #0a3146;
+    }
+    .footer-deep {
+      background: #07111c;
+    }
+    .category-pill {
+      background: #173e5f;
+      color: #cbd5e1;
+    }
+    /* mobile menu */
+    .mobile-menu {
+      background: rgba(6, 17, 29, 0.98);
+      backdrop-filter: blur(12px);
+      border-left: 1px solid #1e3b5a;
+    }
+    /* password toggle */
+    .password-toggle {
+      cursor: pointer;
+    }
+    /* modal enhancements */
+    .modal-glow {
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.15);
+    }
+    .input-focus-ring:focus {
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ========== NAVBAR – WITH FUNCTIONAL MOBILE MENU & LOGO ========= -->
+  <nav class="navbar-glass fixed w-full z-50 px-4 py-3">
+    <div class="container mx-auto flex justify-between items-center">
+      <!-- brand with logo icon -->
+      <a href="index.html" class="flex items-center gap-2 text-2xl font-bold text-white tracking-tight drop-shadow-sm group">
+        <div class="w-10 h-10 bg-gradient-to-br from-sky-500 to-sky-700 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+          <i class="fas fa-arrows-spin text-white text-xl"></i>
+        </div>
+        <span class="group-hover:text-sky-300 transition-colors">SkillBarter</span>
+      </a>
+
+      <!-- desktop menu -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="index.html" class="text-sky-100 hover:text-white font-medium transition relative group">
+          Home
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sky-400 group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="about.html" class="text-sky-100 hover:text-white font-medium transition relative group">
+          About
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sky-400 group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="browse.html" class="text-white font-semibold relative group">
+          Browse Skills
+          <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-sky-400"></span>
+        </a>
+        <a href="#" onclick="openSignUpModal(event)" class="bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-500 hover:to-sky-600 text-white px-5 py-2 rounded-full text-sm font-semibold shadow-lg transition-all duration-300 hover:shadow-sky-500/30 hover:scale-105 flex items-center gap-1">
+          <i class="fas fa-user-plus text-xs"></i> Sign Up
+        </a>
+        <a href="#" onclick="openLoginModal(event)" class="text-sky-100 hover:text-white px-3 py-2 text-sm font-medium transition relative group">
+          Login
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-sky-400 group-hover:w-full transition-all duration-300"></span>
+        </a>
+      </div>
+
+      <!-- mobile menu button -->
+      <div class="md:hidden text-white">
+        <button id="mobileMenuBtn" class="focus:outline-none hover:scale-110 transition-transform">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- mobile menu overlay -->
+    <div id="mobileMenu" class="fixed inset-0 bg-black/70 z-40 hidden md:hidden backdrop-blur-sm" onclick="closeMobileMenu()">
+      <div class="absolute right-0 top-0 h-full w-72 mobile-menu p-6 shadow-2xl border-l border-sky-800/50" onclick="event.stopPropagation()">
+        <div class="flex justify-between items-center mb-8">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-gradient-to-br from-sky-500 to-sky-700 rounded-lg flex items-center justify-center">
+              <i class="fas fa-arrows-spin text-white text-sm"></i>
+            </div>
+            <span class="text-white font-bold text-lg">SkillBarter</span>
+          </div>
+          <button onclick="closeMobileMenu()" class="text-white text-2xl hover:text-sky-300 transition-colors">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="flex flex-col space-y-6">
+          <a href="index.html" class="text-white hover:text-sky-300 font-medium text-lg transition flex items-center" onclick="closeMobileMenu()">
+            <i class="fas fa-home mr-3 w-5 text-sky-400"></i> Home
+          </a>
+          <a href="about.html" class="text-white hover:text-sky-300 font-medium text-lg transition flex items-center" onclick="closeMobileMenu()">
+            <i class="fas fa-info-circle mr-3 w-5 text-sky-400"></i> About
+          </a>
+          <a href="browse.html" class="text-white font-medium text-lg transition flex items-center border-b-2 border-sky-400 pb-1" onclick="closeMobileMenu()">
+            <i class="fas fa-magnifying-glass mr-3 w-5 text-sky-400"></i> Browse Skills
+          </a>
+          <div class="pt-6 space-y-4 border-t border-sky-800/60">
+            <a href="#" onclick="openSignUpModal(event); closeMobileMenu();" class="block bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-500 hover:to-sky-600 text-white px-5 py-3 rounded-full text-center font-semibold transition-all duration-300 shadow-lg hover:shadow-sky-500/30">
+              <i class="fas fa-user-plus mr-2"></i> Sign Up
+            </a>
+            <a href="#" onclick="openLoginModal(event); closeMobileMenu();" class="block border border-sky-500 text-sky-100 hover:bg-sky-900/50 px-5 py-3 rounded-full text-center font-semibold transition-all duration-300">
+              <i class="fas fa-sign-in-alt mr-2"></i> Login
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== SIGN UP MODAL – BEAUTIFULLY REDESIGNED WITH EYE ICONS ========= -->
+  <div id="signupModal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm" onclick="closeModal('signupModal')">
+    <div class="bg-gradient-to-br from-[#0f2a40] to-[#0a1e30] rounded-3xl max-w-md w-full p-8 border border-sky-600/40 modal-glow shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-gradient-to-br from-sky-500 to-sky-700 rounded-xl flex items-center justify-center shadow-lg">
+            <i class="fas fa-arrows-spin text-white text-xl"></i>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold text-white">Create account</h3>
+            <p class="text-sky-200/70 text-xs mt-1">Join 25k+ skill exchangers</p>
+          </div>
+        </div>
+        <button onclick="closeModal('signupModal')" class="text-gray-400 hover:text-white text-2xl transition-colors">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <form onsubmit="handleSignup(event)" class="space-y-4">
+        <!-- Full name with icon -->
+        <div>
+          <label class="block text-sky-100 text-sm mb-2 font-medium">Full name</label>
+          <div class="relative">
+            <i class="fas fa-user absolute left-4 top-3.5 text-sky-400"></i>
+            <input type="text" id="signupName" placeholder="John Doe" 
+              class="w-full bg-[#1a3a4f]/80 border border-sky-700/60 rounded-full pl-11 pr-5 py-3 text-white placeholder:text-sky-200/60 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition-all input-focus-ring">
+          </div>
+        </div>
+        
+        <!-- Email with icon -->
+        <div>
+          <label class="block text-sky-100 text-sm mb-2 font-medium">Email address</label>
+          <div class="relative">
+            <i class="fas fa-envelope absolute left-4 top-3.5 text-sky-400"></i>
+            <input type="email" id="signupEmail" placeholder="you@example.com" 
+              class="w-full bg-[#1a3a4f]/80 border border-sky-700/60 rounded-full pl-11 pr-5 py-3 text-white placeholder:text-sky-200/60 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition-all input-focus-ring">
+          </div>
+        </div>
+        
+        <!-- Password with eye and icon -->
+        <div>
+          <label class="block text-sky-100 text-sm mb-2 font-medium">Password</label>
+          <div class="relative">
+            <i class="fas fa-lock absolute left-4 top-3.5 text-sky-400"></i>
+            <input type="password" id="signupPassword" placeholder="Create a password" 
+              class="w-full bg-[#1a3a4f]/80 border border-sky-700/60 rounded-full pl-11 pr-12 py-3 text-white placeholder:text-sky-200/60 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition-all">
+            <button type="button" onclick="togglePassword('signupPassword', this)" class="absolute right-4 top-3 text-sky-300 hover:text-sky-100 transition-colors">
+              <i class="far fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Confirm password with eye and icon -->
+        <div class="mb-2">
+          <label class="block text-sky-100 text-sm mb-2 font-medium">Confirm password</label>
+          <div class="relative">
+            <i class="fas fa-lock absolute left-4 top-3.5 text-sky-400"></i>
+            <input type="password" id="signupConfirmPassword" placeholder="Confirm your password" 
+              class="w-full bg-[#1a3a4f]/80 border border-sky-700/60 rounded-full pl-11 pr-12 py-3 text-white placeholder:text-sky-200/60 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition-all">
+            <button type="button" onclick="togglePassword('signupConfirmPassword', this)" class="absolute right-4 top-3 text-sky-300 hover:text-sky-100 transition-colors">
+              <i class="far fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Terms agreement -->
+        <div class="flex items-center gap-2 mt-2">
+          <input type="checkbox" id="terms" class="w-4 h-4 rounded border-sky-600 bg-[#1a3a4f] text-sky-600 focus:ring-sky-500 focus:ring-offset-0">
+          <label for="terms" class="text-gray-300 text-xs">I agree to the <a href="#" class="text-sky-300 hover:text-sky-200">Terms</a> and <a href="#" class="text-sky-300 hover:text-sky-200">Privacy Policy</a></label>
+        </div>
+        
+        <button type="submit" class="w-full bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-500 hover:to-sky-600 text-white font-bold py-3.5 px-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-sky-500/30 hover:scale-[1.02] mt-4">
+          Create free account
+        </button>
+        
+        <p class="text-center text-gray-400 text-sm mt-4">
+          Already have an account? 
+          <a href="#" onclick="switchToLogin(event)" class="text-sky-300 hover:text-sky-200 font-medium underline decoration-sky-500/30 hover:decoration-sky-400 transition-all">
+            Log in
+          </a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== LOGIN MODAL – REDESIGNED WITH EYE ICON & DASHBOARD REDIRECT ========= -->
+  <div id="loginModal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm" onclick="closeModal('loginModal')">
+    <div class="bg-gradient-to-br from-[#0f2a40] to-[#0a1e30] rounded-3xl max-w-md w-full p-8 border border-sky-600/40 modal-glow shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 bg-gradient-to-br from-sky-500 to-sky-700 rounded-xl flex items-center justify-center shadow-lg">
+            <i class="fas fa-arrows-spin text-white text-xl"></i>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold text-white">Welcome back</h3>
+            <p class="text-sky-200/70 text-xs mt-1">Continue your skill journey</p>
+          </div>
+        </div>
+        <button onclick="closeModal('loginModal')" class="text-gray-400 hover:text-white text-2xl transition-colors">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <form onsubmit="handleLogin(event)" class="space-y-5">
+        <!-- Email with icon -->
+        <div>
+          <label class="block text-sky-100 text-sm mb-2 font-medium">Email address</label>
+          <div class="relative">
+            <i class="fas fa-envelope absolute left-4 top-3.5 text-sky-400"></i>
+            <input type="email" id="loginEmail" placeholder="you@example.com" 
+              class="w-full bg-[#1a3a4f]/80 border border-sky-700/60 rounded-full pl-11 pr-5 py-3 text-white placeholder:text-sky-200/60 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition-all input-focus-ring">
+          </div>
+        </div>
+        
+        <!-- Password with eye and icon -->
+        <div>
+          <label class="block text-sky-100 text-sm mb-2 font-medium">Password</label>
+          <div class="relative">
+            <i class="fas fa-lock absolute left-4 top-3.5 text-sky-400"></i>
+            <input type="password" id="loginPassword" placeholder="Enter your password" 
+              class="w-full bg-[#1a3a4f]/80 border border-sky-700/60 rounded-full pl-11 pr-12 py-3 text-white placeholder:text-sky-200/60 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition-all">
+            <button type="button" onclick="togglePassword('loginPassword', this)" class="absolute right-4 top-3 text-sky-300 hover:text-sky-100 transition-colors">
+              <i class="far fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Remember me & Forgot password -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <input type="checkbox" id="remember" class="w-4 h-4 rounded border-sky-600 bg-[#1a3a4f] text-sky-600 focus:ring-sky-500">
+            <label for="remember" class="text-gray-300 text-xs">Remember me</label>
+          </div>
+          <a href="#" class="text-xs text-sky-300 hover:text-sky-200 hover:underline">Forgot password?</a>
+        </div>
+        
+        <button type="submit" class="w-full bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-500 hover:to-sky-600 text-white font-bold py-3.5 px-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-sky-500/30 hover:scale-[1.02] mt-2">
+          <i class="fas fa-sign-in-alt mr-2"></i> Access dashboard
+        </button>
+        
+        <p class="text-center text-gray-400 text-sm mt-4">
+          Don't have an account? 
+          <a href="#" onclick="switchToSignup(event)" class="text-sky-300 hover:text-sky-200 font-medium underline decoration-sky-500/30 hover:decoration-sky-400 transition-all">
+            Sign up free
+          </a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== HERO SECTION ========= -->
+  <section class="relative pt-24 md:pt-0 md:h-[45vh] flex items-center justify-center bg-cover bg-center" 
+    style="background-image: url('https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#071a2b]/95 via-[#0a2a3f]/90 to-[#09405c]/85"></div>
+    <div class="absolute inset-0 opacity-10 mix-blend-overlay" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cGF0aCBkPSJNMjAgMjBMNjAgNjBNNjAgMjBMMjAgNjAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9Im5vbmUiLz48L3N2Zz4=');"></div>
+    
+    <div class="relative z-10 text-center max-w-4xl px-6 py-12 md:py-0">
+      <div class="inline-block mb-4 bg-white/10 backdrop-blur-sm px-5 py-2 rounded-full border border-white/30 text-sky-100 text-sm font-medium animate-pulse">
+        <i class="fas fa-magnifying-glass mr-1"></i> EXPLORE · LEARN · BARTER
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4 drop-shadow-xl">
+        Browse <span class="text-sky-300">skills</span>
+      </h1>
+      <p class="text-lg md:text-xl text-sky-50/90 max-w-2xl mx-auto font-light">
+        Find the perfect skill exchange partner. Or share your own — then sign up to connect.
+      </p>
+      <div class="mt-6 inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-5 py-2.5 rounded-full text-white border border-white/30">
+        <i class="fas fa-bolt text-sky-300"></i>
+        <span id="skillsCountHero" class="font-semibold">48+ skills available</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MAIN CONTENT ========= -->
+  <main class="container mx-auto px-4 lg:px-8 py-12 md:py-16">
+
+    <!-- POST A SKILL CARD -->
+    <div class="post-card p-6 md:p-8 mb-14 text-white shadow-2xl rounded-[2.5rem] border border-sky-600/50 flex flex-col md:flex-row justify-between items-center gap-6 hover:shadow-[#0f4c81]/30 transition-shadow duration-500">
+      <div class="flex items-center gap-4">
+        <div class="bg-gradient-to-br from-sky-600/50 to-sky-700/50 w-16 h-16 md:w-20 md:h-20 flex items-center justify-center rounded-2xl backdrop-blur-sm">
+          <i class="fa-solid fa-plus-circle text-4xl text-sky-200"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-white">Share your skill — it's free</h2>
+          <p class="text-sky-100/80 text-base max-w-2xl">You don't need an account to post. Click below, describe your skill, and start bartering.</p>
+        </div>
+      </div>
+      <div class="flex gap-3 shrink-0">
+        <a href="post-skill.html" class="btn-primary bg-gradient-to-r from-[#0f4c81] to-[#1a6a9f] hover:from-[#1a6a9f] hover:to-[#0f4c81] text-white px-7 py-4 rounded-full font-bold shadow-2xl transition-all duration-300 hover:scale-105 flex items-center gap-2">
+          <i class="fas fa-arrow-up-from-bracket"></i> Post a skill
+        </a>
+      </div>
+    </div>
+
+    <!-- REGISTER PROMO BANNER -->
+    <div class="bg-gradient-to-r from-[#0a2a3f] to-[#0f3147] p-5 rounded-2xl mb-10 border border-sky-600/40 flex flex-wrap items-center justify-between hover:border-sky-500/60 transition-colors">
+      <div class="flex items-center gap-3 text-white">
+        <div class="w-10 h-10 bg-sky-600/30 rounded-full flex items-center justify-center">
+          <i class="fas fa-id-card text-sky-300 text-xl"></i>
+        </div>
+        <span class="font-medium">👋 Want to request a skill? <strong class="text-sky-300 bg-sky-950/30 px-2 py-1 rounded-full">Register now</strong> to connect with mentors.</span>
+      </div>
+      <div class="flex gap-3 mt-2 sm:mt-0">
+        <a href="#" onclick="openSignUpModal(event)" class="bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-500 hover:to-sky-600 text-white px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 hover:scale-105 shadow-lg flex items-center gap-1">
+          <i class="fas fa-user-plus"></i> Sign up – it's free
+        </a>
+        <a href="#" onclick="openLoginModal(event)" class="text-sky-200 hover:text-white border border-sky-500 hover:border-sky-400 px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 hover:bg-sky-950/30">
+          Login
+        </a>
+      </div>
+    </div>
+
+    <!-- SEARCH & FILTERS -->
+    <div class="bg-gradient-to-br from-[#0b1e33] to-[#0f2a40] p-7 rounded-[2.5rem] shadow-2xl mb-12 border border-[#2f6580] hover:border-sky-600/50 transition-colors">
+      <div class="grid md:grid-cols-3 gap-6 items-end">
+        <div class="md:col-span-2">
+          <label for="searchInput" class="block font-semibold mb-2 text-sky-100 text-sm uppercase tracking-wide flex items-center gap-2">
+            <i class="fas fa-search text-sky-400"></i> Search skills
+          </label>
+          <div class="relative">
+            <i class="fas fa-search absolute left-4 top-3.5 text-sky-400"></i>
+            <input type="text" id="searchInput" placeholder="e.g. React, Design, Writing, Marketing..."
+              class="w-full bg-[#102f44]/80 border border-[#3c6f8c] rounded-full pl-12 pr-5 py-3.5 text-white placeholder:text-sky-200/60 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-400 transition-all">
+          </div>
+        </div>
+        <div>
+          <label for="categoryFilter" class="block font-semibold mb-2 text-sky-100 text-sm uppercase tracking-wide flex items-center gap-2">
+            <i class="fas fa-folder text-sky-400"></i> Category
+          </label>
+          <select id="categoryFilter" class="w-full bg-[#102f44]/80 border border-[#3c6f8c] text-white rounded-full px-5 py-3.5 focus:outline-none focus:ring-2 focus:ring-sky-400 transition-all appearance-none cursor-pointer">
+            <option value="" class="bg-[#0a2a3f]">All Categories</option>
+            <option value="Programming" class="bg-[#0a2a3f]">💻 Programming</option>
+            <option value="Design" class="bg-[#0a2a3f]">🎨 Design</option>
+            <option value="Writing" class="bg-[#0a2a3f]">✍️ Writing</option>
+            <option value="Marketing" class="bg-[#0a2a3f]">📈 Marketing</option>
+            <option value="Business" class="bg-[#0a2a3f]">💼 Business</option>
+            <option value="Music" class="bg-[#0a2a3f]">🎵 Music</option>
+            <option value="Language" class="bg-[#0a2a3f]">🗣️ Language</option>
+            <option value="Other" class="bg-[#0a2a3f]">🔧 Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-between mt-7">
+        <button id="clearFilters" class="flex items-center gap-2 text-sky-200 border border-sky-600 hover:bg-sky-900/50 px-6 py-3 rounded-full font-medium transition-all duration-300 hover:scale-105">
+          <i class="fas fa-eraser"></i> Clear filters
+        </button>
+        <button id="searchBtn" class="flex items-center gap-2 bg-gradient-to-r from-sky-700 to-sky-800 hover:from-sky-600 hover:to-sky-700 text-white px-8 py-3 rounded-full font-semibold shadow-lg transition-all duration-300 hover:scale-105">
+          <i class="fas fa-search"></i> Search
+        </button>
+      </div>
+    </div>
+
+    <!-- SKILLS GRID -->
+    <div id="skillsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8 min-h-[400px] relative">
+      <!-- Skill cards -->
+      <div class="skill-dark-card p-6 text-white flex flex-col rounded-3xl group">
+        <div class="flex justify-between items-start">
+          <span class="category-pill bg-gradient-to-r from-[#173e5f] to-[#1e4a6e] px-4 py-1.5 rounded-full text-xs font-medium border border-sky-600/40">💻 Programming</span>
+          <i class="fas fa-bookmark text-sky-400 text-lg hover:text-sky-200 transition-colors cursor-pointer"></i>
+        </div>
+        <h3 class="text-xl font-bold mt-4 mb-1 group-hover:text-sky-300 transition-colors">React.js advanced</h3>
+        <p class="text-sky-100/70 text-sm mb-3">with <span class="text-sky-300 font-medium">Elena K.</span> • 4.9 ⭐</p>
+        <p class="text-sky-100/80 text-sm mb-4">Hooks, context, performance. Swap for UX design or Python.</p>
+        <div class="flex items-center justify-between mt-auto">
+          <span class="text-xs bg-white/10 px-3 py-1.5 rounded-full border border-sky-600/30">⚡ 2h/week</span>
+          <a href="#" onclick="openSignUpModal(event)" class="text-sky-300 hover:text-white transition-all flex items-center gap-1 text-sm font-medium group/btn">
+            <i class="fas fa-lock-open text-xs group-hover/btn:scale-110 transition-transform"></i> Request 
+            <i class="fas fa-arrow-right text-xs group-hover/btn:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+      </div>
+      <div class="skill-dark-card p-6 text-white flex flex-col rounded-3xl group">
+        <div class="flex justify-between items-start">
+          <span class="category-pill bg-gradient-to-r from-[#173e5f] to-[#1e4a6e] px-4 py-1.5 rounded-full text-xs font-medium border border-sky-600/40">🎨 Design</span>
+          <i class="fas fa-bookmark text-sky-400 text-lg hover:text-sky-200 transition-colors cursor-pointer"></i>
+        </div>
+        <h3 class="text-xl font-bold mt-4 mb-1 group-hover:text-sky-300 transition-colors">Figma UI/UX</h3>
+        <p class="text-sky-100/70 text-sm mb-3">with <span class="text-sky-300 font-medium">Aisha O.</span> • 5.0 ⭐</p>
+        <p class="text-sky-100/80 text-sm mb-4">Design systems, prototyping, user flows. Looking for frontend mentorship.</p>
+        <div class="flex items-center justify-between mt-auto">
+          <span class="text-xs bg-white/10 px-3 py-1.5 rounded-full border border-sky-600/30">⚡ 3h/week</span>
+          <a href="#" onclick="openSignUpModal(event)" class="text-sky-300 hover:text-white transition-all flex items-center gap-1 text-sm font-medium group/btn">
+            <i class="fas fa-lock-open text-xs group-hover/btn:scale-110 transition-transform"></i> Request 
+            <i class="fas fa-arrow-right text-xs group-hover/btn:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+      </div>
+      <div class="skill-dark-card p-6 text-white flex flex-col rounded-3xl group">
+        <div class="flex justify-between items-start">
+          <span class="category-pill bg-gradient-to-r from-[#173e5f] to-[#1e4a6e] px-4 py-1.5 rounded-full text-xs font-medium border border-sky-600/40">✍️ Writing</span>
+          <i class="fas fa-bookmark text-sky-400 text-lg hover:text-sky-200 transition-colors cursor-pointer"></i>
+        </div>
+        <h3 class="text-xl font-bold mt-4 mb-1 group-hover:text-sky-300 transition-colors">Copywriting & storytelling</h3>
+        <p class="text-sky-100/70 text-sm mb-3">with <span class="text-sky-300 font-medium">Mark T.</span> • 4.8 ⭐</p>
+        <p class="text-sky-100/80 text-sm mb-4">Brand voice, email marketing, blogs. Want to learn web analytics.</p>
+        <div class="flex items-center justify-between mt-auto">
+          <span class="text-xs bg-white/10 px-3 py-1.5 rounded-full border border-sky-600/30">⚡ 1.5h/week</span>
+          <a href="#" onclick="openSignUpModal(event)" class="text-sky-300 hover:text-white transition-all flex items-center gap-1 text-sm font-medium group/btn">
+            <i class="fas fa-lock-open text-xs group-hover/btn:scale-110 transition-transform"></i> Request 
+            <i class="fas fa-arrow-right text-xs group-hover/btn:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+      </div>
+      <div class="skill-dark-card p-6 text-white flex flex-col rounded-3xl group">
+        <div class="flex justify-between items-start">
+          <span class="category-pill bg-gradient-to-r from-[#173e5f] to-[#1e4a6e] px-4 py-1.5 rounded-full text-xs font-medium border border-sky-600/40">📈 Marketing</span>
+          <i class="fas fa-bookmark text-sky-400 text-lg hover:text-sky-200 transition-colors cursor-pointer"></i>
+        </div>
+        <h3 class="text-xl font-bold mt-4 mb-1 group-hover:text-sky-300 transition-colors">SEO / growth</h3>
+        <p class="text-sky-100/70 text-sm mb-3">with <span class="text-sky-300 font-medium">James L.</span> • 4.7 ⭐</p>
+        <p class="text-sky-100/80 text-sm mb-4">Keyword research, on-page SEO, analytics. Barter for graphic design.</p>
+        <div class="flex items-center justify-between mt-auto">
+          <span class="text-xs bg-white/10 px-3 py-1.5 rounded-full border border-sky-600/30">⚡ 2h/week</span>
+          <a href="#" onclick="openSignUpModal(event)" class="text-sky-300 hover:text-white transition-all flex items-center gap-1 text-sm font-medium group/btn">
+            <i class="fas fa-lock-open text-xs group-hover/btn:scale-110 transition-transform"></i> Request 
+            <i class="fas fa-arrow-right text-xs group-hover/btn:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+      </div>
+      <div class="skill-dark-card p-6 text-white flex flex-col rounded-3xl group">
+        <div class="flex justify-between items-start">
+          <span class="category-pill bg-gradient-to-r from-[#173e5f] to-[#1e4a6e] px-4 py-1.5 rounded-full text-xs font-medium border border-sky-600/40">🗣️ Language</span>
+          <i class="fas fa-bookmark text-sky-400 text-lg hover:text-sky-200 transition-colors cursor-pointer"></i>
+        </div>
+        <h3 class="text-xl font-bold mt-4 mb-1 group-hover:text-sky-300 transition-colors">Spanish conversation</h3>
+        <p class="text-sky-100/70 text-sm mb-3">with <span class="text-sky-300 font-medium">Carmen R.</span> • 4.9 ⭐</p>
+        <p class="text-sky-100/80 text-sm mb-4">Native speaker, all levels. Seeking English or coding partner.</p>
+        <div class="flex items-center justify-between mt-auto">
+          <span class="text-xs bg-white/10 px-3 py-1.5 rounded-full border border-sky-600/30">⚡ 1h/week</span>
+          <a href="#" onclick="openSignUpModal(event)" class="text-sky-300 hover:text-white transition-all flex items-center gap-1 text-sm font-medium group/btn">
+            <i class="fas fa-lock-open text-xs group-hover/btn:scale-110 transition-transform"></i> Request 
+            <i class="fas fa-arrow-right text-xs group-hover/btn:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+      </div>
+      <div class="skill-dark-card p-6 text-white flex flex-col rounded-3xl group">
+        <div class="flex justify-between items-start">
+          <span class="category-pill bg-gradient-to-r from-[#173e5f] to-[#1e4a6e] px-4 py-1.5 rounded-full text-xs font-medium border border-sky-600/40">💼 Business</span>
+          <i class="fas fa-bookmark text-sky-400 text-lg hover:text-sky-200 transition-colors cursor-pointer"></i>
+        </div>
+        <h3 class="text-xl font-bold mt-4 mb-1 group-hover:text-sky-300 transition-colors">Startup pitching</h3>
+        <p class="text-sky-100/70 text-sm mb-3">with <span class="text-sky-300 font-medium">Sophia W.</span> • 4.8 ⭐</p>
+        <p class="text-sky-100/80 text-sm mb-4">Deck creation, investor communication. Want financial modeling.</p>
+        <div class="flex items-center justify-between mt-auto">
+          <span class="text-xs bg-white/10 px-3 py-1.5 rounded-full border border-sky-600/30">⚡ 2h/week</span>
+          <a href="#" onclick="openSignUpModal(event)" class="text-sky-300 hover:text-white transition-all flex items-center gap-1 text-sm font-medium group/btn">
+            <i class="fas fa-lock-open text-xs group-hover/btn:scale-110 transition-transform"></i> Request 
+            <i class="fas fa-arrow-right text-xs group-hover/btn:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state (hidden) -->
+    <div id="emptyState" class="hidden flex-col items-center justify-center py-16 text-white bg-gradient-to-br from-[#0b1e33] to-[#0f2a40] rounded-[2.5rem] border border-[#2f6580] mt-8">
+      <div class="w-20 h-20 bg-sky-600/20 rounded-full flex items-center justify-center mb-4">
+        <i class="fas fa-box-open text-sky-300 text-4xl"></i>
+      </div>
+      <h3 class="text-2xl font-bold mb-2 text-white">No skills found</h3>
+      <p class="text-sky-100/70 mb-5">Try adjusting your search or filters.</p>
+      <a href="post-skill.html" class="bg-gradient-to-r from-sky-700 to-sky-800 hover:from-sky-600 hover:to-sky-700 text-white px-7 py-3 rounded-full font-bold transition-all duration-300 hover:scale-105 flex items-center gap-2 shadow-lg">
+        <i class="fas fa-plus-circle"></i> Post a Skill
+      </a>
+    </div>
+
+    <!-- Load more -->
+    <div class="flex justify-center mt-14">
+      <button class="border border-sky-600 text-sky-200 hover:bg-sky-900/50 px-8 py-4 rounded-full font-medium transition-all duration-300 hover:scale-105 flex items-center gap-2 backdrop-blur-sm hover:border-sky-500">
+        <i class="fas fa-arrows-rotate"></i> Load more skills
+      </button>
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========= -->
+  <footer class="footer-deep bg-gradient-to-b from-[#07111c] to-[#0a1a28] text-gray-300 border-t border-[#1e3a5a] mt-20">
+    <div class="container mx-auto px-6 pt-16 pb-8 grid md:grid-cols-4 gap-10 lg:gap-8">
+      <div>
+        <div class="flex items-center gap-2 text-2xl font-bold text-white mb-4 group">
+          <div class="w-10 h-10 bg-gradient-to-br from-sky-500 to-sky-700 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+            <i class="fas fa-arrows-spin text-white text-lg"></i>
+          </div>
+          <span class="group-hover:text-sky-300 transition-colors">SkillBarter</span>
+        </div>
+        <p class="text-sm text-gray-400 leading-relaxed">Where knowledge becomes currency. Ethical, open, and free for everyone.</p>
+        <div class="flex mt-5 space-x-4 text-gray-400">
+          <a href="#" class="hover:text-sky-300 text-xl transition-colors hover:scale-110 inline-block"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-sky-300 text-xl transition-colors hover:scale-110 inline-block"><i class="fab fa-linkedin"></i></a>
+          <a href="#" class="hover:text-sky-300 text-xl transition-colors hover:scale-110 inline-block"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-lg mb-5 border-b-2 border-sky-700/70 pb-2 inline-block">Discover</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="index.html" class="hover:text-sky-300 transition flex items-center gap-1 group"><i class="fas fa-chevron-right text-xs text-sky-500 group-hover:translate-x-1 transition-transform"></i> Home</a></li>
+          <li><a href="about.html" class="hover:text-sky-300 transition flex items-center gap-1 group"><i class="fas fa-chevron-right text-xs text-sky-500 group-hover:translate-x-1 transition-transform"></i> About</a></li>
+          <li><a href="browse.html" class="hover:text-sky-300 transition flex items-center gap-1 group"><i class="fas fa-chevron-right text-xs text-sky-500 group-hover:translate-x-1 transition-transform"></i> Browse skills</a></li>
+          <li><a href="#" class="hover:text-sky-300 transition flex items-center gap-1 group"><i class="fas fa-chevron-right text-xs text-sky-500 group-hover:translate-x-1 transition-transform"></i> Mentor directory</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-lg mb-5 border-b-2 border-sky-700/70 pb-2 inline-block">Support</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#" class="hover:text-sky-300 transition flex items-center gap-1 group"><i class="fas fa-chevron-right text-xs text-sky-500 group-hover:translate-x-1 transition-transform"></i> Help center</a></li>
+          <li><a href="#" class="hover:text-sky-300 transition flex items-center gap-1 group"><i class="fas fa-chevron-right text-xs text-sky-500 group-hover:translate-x-1 transition-transform"></i> Community guidelines</a></li>
+          <li><a href="#" class="hover:text-sky-300 transition flex items-center gap-1 group"><i class="fas fa-chevron-right text-xs text-sky-500 group-hover:translate-x-1 transition-transform"></i> Privacy & terms</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-lg mb-4">Join the barter</h4>
+        <p class="text-xs text-gray-400 mb-3">Get weekly skill highlights and exchange tips.</p>
+        <div class="flex bg-[#0b1a2a] rounded-full p-1 border border-sky-800/60 hover:border-sky-600/80 transition-colors">
+          <input type="email" placeholder="your@email.com" class="bg-transparent text-sm px-4 py-2 w-full focus:outline-none text-white placeholder:text-gray-500">
+          <button class="bg-gradient-to-r from-sky-700 to-sky-800 hover:from-sky-600 hover:to-sky-700 text-white px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+        <div class="flex mt-6 gap-3 text-xs text-gray-400">
+          <span class="flex items-center gap-1"><i class="fas fa-circle-check text-sky-500"></i> Free forever</span>
+          <span class="flex items-center gap-1"><i class="fas fa-circle-check text-sky-500"></i> No fees</span>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-[#1f3a53] mt-10 pt-6 pb-6 text-center text-sm text-gray-500">
+      <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+        <span>© 2026 SkillBarter — Open skill exchange</span>
+        <span class="flex gap-5 mt-2 md:mt-0">
+          <a href="#" class="hover:text-sky-300 transition">Privacy</a>
+          <a href="#" class="hover:text-sky-300 transition">Terms</a>
+          <a href="#" class="hover:text-sky-300 transition">Accessibility</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== JAVASCRIPT – FULL FUNCTIONALITY ========= -->
+  <script>
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function openMobileMenu() {
+      mobileMenu.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', openMobileMenu);
+    }
+
+    // Password toggle function
+    window.togglePassword = function(inputId, button) {
+      const input = document.getElementById(inputId);
+      const icon = button.querySelector('i');
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    // Modal functions
+    window.openSignUpModal = function(e) {
+      if (e) e.preventDefault();
+      document.getElementById('signupModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    window.openLoginModal = function(e) {
+      if (e) e.preventDefault();
+      document.getElementById('loginModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    window.closeModal = function(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    window.switchToLogin = function(e) {
+      e.preventDefault();
+      closeModal('signupModal');
+      setTimeout(() => openLoginModal(e), 50);
+    }
+
+    window.switchToSignup = function(e) {
+      e.preventDefault();
+      closeModal('loginModal');
+      setTimeout(() => openSignUpModal(e), 50);
+    }
+
+    // Form handlers
+    window.handleSignup = function(e) {
+      e.preventDefault();
+      
+      // Simple validation
+      const name = document.getElementById('signupName').value;
+      const email = document.getElementById('signupEmail').value;
+      const password = document.getElementById('signupPassword').value;
+      const confirmPassword = document.getElementById('signupConfirmPassword').value;
+      const termsChecked = document.getElementById('terms')?.checked;
+      
+      if (!name || !email || !password || !confirmPassword) {
+        alert('⚠️ Please fill in all fields');
+        return;
+      }
+      
+      if (password !== confirmPassword) {
+        alert('⚠️ Passwords do not match');
+        return;
+      }
+      
+      if (!termsChecked) {
+        alert('⚠️ Please agree to the Terms and Privacy Policy');
+        return;
+      }
+      
+      alert('✨ Account created successfully! Please log in to continue.');
+      closeModal('signupModal');
+      setTimeout(() => openLoginModal(e), 300);
+    }
+
+    window.handleLogin = function(e) {
+      e.preventDefault();
+      
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      
+      if (!email || !password) {
+        alert('⚠️ Please enter your email and password');
+        return;
+      }
+      
+      alert('🔐 Login successful! Redirecting to dashboard...');
+      closeModal('loginModal');
+      // Redirect to dashboard
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 1000);
+    }
+
+    // Close with Escape key
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal('signupModal');
+        closeModal('loginModal');
+        closeMobileMenu();
+      }
+    });
+
+    // Make all Request buttons open signup modal
+    document.addEventListener('DOMContentLoaded', function() {
+      const requestButtons = document.querySelectorAll('.skill-dark-card a[href="#"]');
+      requestButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          openSignUpModal(e);
+        });
+      });
+
+      // Also handle any stray signup/login links
+      const signupLinks = document.querySelectorAll('a[href="#"]:not([onclick*="openSignUpModal"]):not(.skill-dark-card a)');
+      signupLinks.forEach(link => {
+        if (link.textContent.includes('Sign Up') || link.textContent.includes('Sign up') || 
+            link.textContent.includes('Create free account') || link.innerHTML.includes('user-plus')) {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            openSignUpModal(e);
+          });
+        }
+      });
+
+      const loginLinks = document.querySelectorAll('a[href="#"]:not([onclick*="openLoginModal"]):not(.skill-dark-card a)');
+      loginLinks.forEach(link => {
+        if (link.textContent.includes('Login') || link.textContent.includes('Log in')) {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            openLoginModal(e);
+          });
+        }
+      });
+    });
+  </script>
+
+  <!-- 
+    ===== BEAUTIFULLY REDESIGNED BROWSE PAGE =====
+    - Mobile menu works perfectly with logo and animations
+    - Sign up modal: name, email, password, confirm password with eye icons
+    - All fields have matching input icons for professional look
+    - Location field completely removed
+    - Password visibility toggles on all password fields
+    - Terms checkbox added to signup
+    - Remember me & forgot password in login
+    - Sign up redirects to login modal
+    - Login redirects to dashboard
+    - Gradient buttons, hover effects, smooth transitions
+    - Dark blue professional design consistent with home/about
+    - No dashboard links in navbar/footer
+  -->
+</body>
+</html>

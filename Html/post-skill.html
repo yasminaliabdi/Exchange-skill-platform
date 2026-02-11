@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a Skill - SkillBarter</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav id="navbar" class="navbar"></nav>
+
+  <!-- Toast & Modal -->
+  <div id="toast" class="toast" style="display: none;"></div>
+  <div id="confirmModal" class="modal">
+    <div class="modal-content">
+      <h3 style="margin-bottom: 1rem;">⚠️ Confirm Action</h3>
+      <p id="modalMessage" style="margin-bottom: 2rem;"></p>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn btn-outline">Cancel</button>
+        <button id="modalConfirm" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container" style="max-width: 800px;">
+    <!-- Header -->
+    <div style="margin-top: 2rem; margin-bottom: 2rem;">
+      <h1 class="page-title">Post a Skill</h1>
+      <p style="color: #475569; font-size: 1.1rem;">Share what you're good at and find your barter partner.</p>
+    </div>
+
+    <!-- Post Skill Form -->
+    <div class="card" style="padding: 2.5rem;">
+      <form id="postSkillForm">
+        <!-- Skill Title -->
+        <div class="form-group">
+          <label class="form-label">Skill Title <span style="color: #dc2626;">*</span></label>
+          <input type="text" id="title" name="title" placeholder="e.g., React.js Development, UX Research, Copywriting" required>
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label class="form-label">Category <span style="color: #dc2626;">*</span></label>
+          <select id="category" name="category" required>
+            <option value="" disabled selected>Select a category</option>
+            <option value="Programming">💻 Programming</option>
+            <option value="Design">🎨 Design</option>
+            <option value="Writing">✍️ Writing</option>
+            <option value="Marketing">📈 Marketing</option>
+            <option value="Business">💼 Business</option>
+            <option value="Music">🎵 Music</option>
+            <option value="Language">🗣️ Language</option>
+            <option value="Photography">📸 Photography</option>
+            <option value="Fitness">💪 Fitness</option>
+            <option value="Cooking">🍳 Cooking</option>
+            <option value="Other">🔧 Other</option>
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label class="form-label">Description <span style="color: #dc2626;">*</span></label>
+          <textarea id="description" name="description" placeholder="Describe what you can teach, your experience, and what you're looking for in exchange..." required></textarea>
+          <div style="display: flex; justify-content: flex-end; margin-top: 0.3rem;">
+            <span id="charCount" style="font-size: 0.8rem; color: #64748b;">0/500</span>
+          </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="form-group">
+          <label class="form-label">Availability <span style="color: #dc2626;">*</span></label>
+          <input type="text" id="availability" name="availability" placeholder="e.g., Weekends, Evenings, Flexible" required>
+        </div>
+
+        <!-- Location -->
+        <div class="form-group">
+          <label class="form-label">Location (optional)</label>
+          <input type="text" id="location" name="location" placeholder="e.g., Remote, New York, London">
+          <p style="font-size: 0.8rem; color: #64748b; margin-top: 0.3rem;">Remote is default</p>
+        </div>
+
+        <!-- Image URL (optional) -->
+        <div class="form-group">
+          <label class="form-label">Image URL (optional)</label>
+          <input type="url" id="image" name="image" placeholder="https://example.com/image.jpg">
+        </div>
+
+        <!-- Submit Buttons -->
+        <div class="flex" style="justify-content: flex-end; margin-top: 2rem;">
+          <button type="button" class="btn btn-outline" onclick="window.location.href='/browse.html'">
+            Cancel
+          </button>
+          <button type="submit" class="btn" id="submitBtn">
+            <i class="fas fa-cloud-upload-alt"></i> Post Skill
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Tips Section -->
+    <div class="card" style="margin-top: 2rem; background: #f8fafc;">
+      <h3 style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+        <i class="fas fa-lightbulb" style="color: #1d4ed8;"></i> Tips for a great skill post
+      </h3>
+      <ul style="list-style: none; padding: 0;">
+        <li style="margin-bottom: 0.8rem; display: flex; gap: 0.8rem;">
+          <span style="color: #1d4ed8;">✓</span> Be specific about what you can teach and your experience level.
+        </li>
+        <li style="margin-bottom: 0.8rem; display: flex; gap: 0.8rem;">
+          <span style="color: #1d4ed8;">✓</span> Mention what you're looking to learn in exchange.
+        </li>
+        <li style="margin-bottom: 0.8rem; display: flex; gap: 0.8rem;">
+          <span style="color: #1d4ed8;">✓</span> Set clear availability to make scheduling easier.
+        </li>
+        <li style="margin-bottom: 0.8rem; display: flex; gap: 0.8rem;">
+          <span style="color: #1d4ed8;">✓</span> Add a location if you prefer in-person sessions.
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <script>
+    // Check authentication
+    if (!window.app.currentUser) {
+      window.app.showToast('Please login to post a skill', 'error');
+      setTimeout(() => {
+        window.location.href = '/login.html';
+      }, 1500);
+    }
+
+    // Character counter
+    const description = document.getElementById('description');
+    const charCount = document.getElementById('charCount');
+    
+    description.addEventListener('input', () => {
+      const count = description.value.length;
+      charCount.textContent = `${count}/500`;
+      charCount.style.color = count > 450 ? '#dc2626' : '#64748b';
+    });
+
+    // Form submission
+    document.getElementById('postSkillForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Posting...';
+      
+      try {
+        const skillData = {
+          userId: window.app.currentUser.id,
+          title: document.getElementById('title').value,
+          category: document.getElementById('category').value,
+          description: document.getElementById('description').value,
+          availability: document.getElementById('availability').value,
+          location: document.getElementById('location').value || 'Remote',
+          image: document.getElementById('image').value || ''
+        };
+        
+        await window.app.api.createSkill(skillData);
+        
+        window.app.showToast('Skill posted successfully!');
+        
+        // Redirect to my skills page
+        setTimeout(() => {
+          window.location.href = '/my-skills.html';
+        }, 1500);
+        
+      } catch (error) {
+        console.error('Failed to post skill:', error);
+        window.app.showToast('Failed to post skill. Please try again.', 'error');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Post Skill';
+      }
+    });
+  </script>
+</body>
+</html>

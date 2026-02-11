@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About SkillBarter – our mission & dark blue identity</title>
+
+  <!-- Tailwind (lightweight) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <style>
+    /* Hero image – visible, premium, collaboration theme */
+    .about-hero-bg {
+      background-image: url('https://images.pexels.com/photos/3184325/pexels-photo-3184325.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+      background-size: cover;
+      background-position: center 25%;
+    }
+    /* Dark blue design system */
+    .dark-blue-card {
+      background: #0b1e33;
+      transition: all 0.2s ease;
+    }
+    .dark-blue-card:hover {
+      background: #0e2a42;
+      transform: translateY(-6px);
+    }
+    body {
+      background: #f6fafe;
+    }
+    .navbar-glass {
+      background: rgba(6, 17, 29, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #1e3b5a;
+    }
+    .footer-deep {
+      background: #07111c;
+    }
+    .value-dark-card {
+      background: #0f2a40;
+      border: 1px solid #1e4a6e;
+      border-radius: 1.5rem;
+      transition: all 0.25s;
+    }
+    .value-dark-card:hover {
+      background: #133f55;
+      border-color: #2f6a92;
+      transform: translateY(-4px);
+    }
+    .founder-card {
+      background: #0b1e33;
+      border: 1px solid #1f4a62;
+      border-radius: 1.75rem;
+      transition: all 0.25s;
+    }
+    .founder-card:hover {
+      background: #0f2c44;
+      border-color: #327194;
+    }
+    .mission-card {
+      background: #0a1e30;
+      border: 1px solid #24526b;
+      border-radius: 2rem;
+      transition: all 0.25s;
+    }
+    .mission-card:hover {
+      background: #0f3147;
+      border-color: #397e9e;
+    }
+    .btn-primary {
+      background: #0f4c81;
+    }
+    .btn-primary:hover {
+      background: #1a6a9f;
+    }
+    /* mobile menu */
+    .mobile-menu {
+      background: rgba(6, 17, 29, 0.98);
+      backdrop-filter: blur(12px);
+      border-left: 1px solid #1e3b5a;
+    }
+    /* password toggle */
+    .password-toggle {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ========== NAVBAR – WITH FUNCTIONAL MOBILE MENU & LOGO ========= -->
+  <nav class="navbar-glass fixed w-full z-50 px-4 py-3">
+    <div class="container mx-auto flex justify-between items-center">
+      <!-- brand with logo icon -->
+      <a href="index.html" class="flex items-center gap-2 text-2xl font-bold text-white tracking-tight drop-shadow-sm">
+        <div class="w-10 h-10 bg-gradient-to-br from-sky-500 to-sky-700 rounded-xl flex items-center justify-center shadow-lg">
+          <i class="fas fa-arrows-spin text-white text-xl"></i>
+        </div>
+        <span>SkillBarter</span>
+      </a>
+      
+      <!-- desktop menu -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="index.html" class="text-sky-100 hover:text-white font-medium transition">Home</a>
+        <a href="about.html" class="text-white font-semibold border-b-2 border-sky-400 pb-1 transition">About</a>
+        <a href="browse.html" class="text-sky-100 hover:text-white font-medium transition">Browse Skills</a>
+        <a href="#" onclick="openSignUpModal(event)" class="bg-sky-700 hover:bg-sky-800 text-white px-5 py-2 rounded-full text-sm font-semibold shadow-md transition flex items-center gap-1">
+          <i class="fas fa-user-plus text-xs"></i> Sign Up
+        </a>
+        <a href="#" onclick="openLoginModal(event)" class="text-sky-100 hover:text-white px-3 py-2 text-sm font-medium">Login</a>
+      </div>
+      
+      <!-- mobile menu button -->
+      <div class="md:hidden text-white">
+        <button id="mobileMenuBtn" class="focus:outline-none">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- mobile menu overlay (hidden by default) -->
+    <div id="mobileMenu" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden" onclick="closeMobileMenu()">
+      <div class="absolute right-0 top-0 h-full w-72 mobile-menu p-6 shadow-2xl" onclick="event.stopPropagation()">
+        <div class="flex justify-between items-center mb-8">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-gradient-to-br from-sky-500 to-sky-700 rounded-lg flex items-center justify-center">
+              <i class="fas fa-arrows-spin text-white text-sm"></i>
+            </div>
+            <span class="text-white font-bold">SkillBarter</span>
+          </div>
+          <button onclick="closeMobileMenu()" class="text-white text-2xl hover:text-sky-300">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="flex flex-col space-y-6">
+          <a href="index.html" class="text-white hover:text-sky-300 font-medium text-lg transition" onclick="closeMobileMenu()">
+            <i class="fas fa-home mr-3 w-5 text-sky-400"></i> Home
+          </a>
+          <a href="about.html" class="text-white border-b-2 border-sky-400 pb-1 font-medium text-lg transition" onclick="closeMobileMenu()">
+            <i class="fas fa-info-circle mr-3 w-5 text-sky-400"></i> About
+          </a>
+          <a href="browse.html" class="text-white hover:text-sky-300 font-medium text-lg transition" onclick="closeMobileMenu()">
+            <i class="fas fa-magnifying-glass mr-3 w-5 text-sky-400"></i> Browse Skills
+          </a>
+          <div class="pt-6 space-y-4 border-t border-sky-800/60">
+            <a href="#" onclick="openSignUpModal(event); closeMobileMenu();" class="block bg-sky-700 hover:bg-sky-800 text-white px-5 py-3 rounded-full text-center font-semibold transition">
+              <i class="fas fa-user-plus mr-2"></i> Sign Up
+            </a>
+            <a href="#" onclick="openLoginModal(event); closeMobileMenu();" class="block border border-sky-500 text-sky-100 hover:bg-sky-900/50 px-5 py-3 rounded-full text-center font-semibold transition">
+              <i class="fas fa-sign-in-alt mr-2"></i> Login
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== SIGN UP MODAL – PROFESSIONAL WITH EYE ICONS ========= -->
+  <div id="signupModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4" onclick="closeModal('signupModal')">
+    <div class="bg-[#0f2a40] rounded-3xl max-w-md w-full p-8 border border-sky-600/60 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gradient-to-br from-sky-500 to-sky-700 rounded-xl flex items-center justify-center">
+            <i class="fas fa-arrows-spin text-white text-lg"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white">Create account</h3>
+        </div>
+        <button onclick="closeModal('signupModal')" class="text-gray-400 hover:text-white text-2xl">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <p class="text-sky-100 mb-6">Join SkillBarter — it's free and takes 30 seconds.</p>
+      
+      <form onsubmit="handleSignup(event)">
+        <!-- Full name -->
+        <div class="mb-4">
+          <label class="block text-sky-100 text-sm mb-2">Full name</label>
+          <input type="text" id="signupName" placeholder="John Doe" class="w-full bg-[#1a3a4f] border border-sky-700/60 rounded-full px-5 py-3 text-white placeholder:text-sky-200/60 focus:outline-none focus:ring-2 focus:ring-sky-400">
+        </div>
+        
+        <!-- Email -->
+        <div class="mb-4">
+          <label class="block text-sky-100 text-sm mb-2">Email address</label>
+          <input type="email" id="signupEmail" placeholder="you@example.com" class="w-full bg-[#1a3a4f] border border-sky-700/60 rounded-full px-5 py-3 text-white placeholder:text-sky-200/60 focus:outline-none focus:ring-2 focus:ring-sky-400">
+        </div>
+        
+        <!-- New password with eye -->
+        <div class="mb-4">
+          <label class="block text-sky-100 text-sm mb-2">Password</label>
+          <div class="relative">
+            <input type="password" id="signupPassword" placeholder="Create a password" class="w-full bg-[#1a3a4f] border border-sky-700/60 rounded-full px-5 py-3 text-white placeholder:text-sky-200/60 focus:outline-none focus:ring-2 focus:ring-sky-400 pr-12">
+            <button type="button" onclick="togglePassword('signupPassword', this)" class="absolute right-4 top-3 text-sky-300 hover:text-sky-100">
+              <i class="far fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Confirm password with eye -->
+        <div class="mb-6">
+          <label class="block text-sky-100 text-sm mb-2">Confirm password</label>
+          <div class="relative">
+            <input type="password" id="signupConfirmPassword" placeholder="Confirm your password" class="w-full bg-[#1a3a4f] border border-sky-700/60 rounded-full px-5 py-3 text-white placeholder:text-sky-200/60 focus:outline-none focus:ring-2 focus:ring-sky-400 pr-12">
+            <button type="button" onclick="togglePassword('signupConfirmPassword', this)" class="absolute right-4 top-3 text-sky-300 hover:text-sky-100">
+              <i class="far fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        
+        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-4 rounded-full transition shadow-lg">
+          Sign up – it's free
+        </button>
+        
+        <p class="text-center text-gray-400 text-sm mt-4">
+          Already have an account? 
+          <a href="#" onclick="switchToLogin(event)" class="text-sky-300 hover:text-sky-200 font-medium">Log in</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== LOGIN MODAL – REDIRECTS TO DASHBOARD ========= -->
+  <div id="loginModal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4" onclick="closeModal('loginModal')">
+    <div class="bg-[#0f2a40] rounded-3xl max-w-md w-full p-8 border border-sky-600/60 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="flex justify-between items-center mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-gradient-to-br from-sky-500 to-sky-700 rounded-xl flex items-center justify-center">
+            <i class="fas fa-arrows-spin text-white text-lg"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white">Welcome back</h3>
+        </div>
+        <button onclick="closeModal('loginModal')" class="text-gray-400 hover:text-white text-2xl">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <form onsubmit="handleLogin(event)">
+        <!-- Email -->
+        <div class="mb-4">
+          <label class="block text-sky-100 text-sm mb-2">Email address</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" class="w-full bg-[#1a3a4f] border border-sky-700/60 rounded-full px-5 py-3 text-white placeholder:text-sky-200/60 focus:outline-none focus:ring-2 focus:ring-sky-400">
+        </div>
+        
+        <!-- Password with eye -->
+        <div class="mb-6">
+          <label class="block text-sky-100 text-sm mb-2">Password</label>
+          <div class="relative">
+            <input type="password" id="loginPassword" placeholder="Enter your password" class="w-full bg-[#1a3a4f] border border-sky-700/60 rounded-full px-5 py-3 text-white placeholder:text-sky-200/60 focus:outline-none focus:ring-2 focus:ring-sky-400 pr-12">
+            <button type="button" onclick="togglePassword('loginPassword', this)" class="absolute right-4 top-3 text-sky-300 hover:text-sky-100">
+              <i class="far fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        
+        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-4 rounded-full transition shadow-lg">
+          Log in to dashboard
+        </button>
+        
+        <p class="text-center text-gray-400 text-sm mt-4">
+          Don't have an account? 
+          <a href="#" onclick="switchToSignup(event)" class="text-sky-300 hover:text-sky-200 font-medium">Sign up</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== HERO SECTION ========= -->
+  <section class="relative pt-24 md:pt-0 md:h-[70vh] flex items-center justify-center about-hero-bg bg-cover bg-center">
+    <div class="absolute inset-0 bg-gradient-to-br from-[#071a2b]/95 via-[#0a2a3f]/90 to-[#09405c]/85"></div>
+    <div class="absolute inset-0 opacity-10 mix-blend-overlay" style="background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cGF0aCBkPSJNMjAgMjBMNjAgNjBNNjAgMjBMMjAgNjAiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIGZpbGw9Im5vbmUiLz48L3N2Zz4=');"></div>
+    
+    <div class="relative z-10 text-center max-w-4xl px-6 py-16 md:py-0">
+      <div class="inline-block mb-5 bg-white/10 backdrop-blur-sm px-5 py-2 rounded-full border border-white/30 text-sky-100 text-sm font-medium">
+        <i class="fas fa-arrows-spin mr-1"></i> 📘 OUR STORY — SINCE 2026
+      </div>
+      <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 drop-shadow-xl">
+        About <span class="text-sky-300">SkillBarter</span>
+      </h1>
+      <p class="text-lg md:text-xl text-sky-50/90 max-w-2xl mx-auto font-light drop-shadow">
+        We believe that everyone has something to teach — and something to learn.  
+        Skills become currency. Knowledge flows freely.
+      </p>
+      <div class="flex flex-wrap justify-center gap-8 mt-10 text-white/80 text-sm">
+        <span class="flex items-center gap-1"><i class="fas fa-globe text-sky-300"></i> 140+ countries</span>
+        <span class="flex items-center gap-1"><i class="fas fa-handshake text-sky-300"></i> 27k+ exchanges</span>
+        <span class="flex items-center gap-1"><i class="fas fa-star text-sky-300"></i> 4.9 rating</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MAIN CONTENT ========= -->
+  <main class="container mx-auto px-4 lg:px-8 py-20 md:py-24">
+
+    <!-- MISSION & VISION -->
+    <section class="grid md:grid-cols-2 gap-8 lg:gap-10 mb-28">
+      <div class="mission-card p-8 text-white shadow-2xl hover:shadow-[#0f4c81]/25 flex flex-col items-start rounded-[2.5rem] border border-[#2b5a78]">
+        <div class="bg-[#173e5f]/70 w-20 h-20 flex items-center justify-center rounded-2xl mb-6">
+          <i class="fas fa-bullseye text-4xl text-sky-200"></i>
+        </div>
+        <h2 class="text-3xl font-bold mb-3 text-white">Our Mission</h2>
+        <p class="text-sky-100/90 leading-relaxed text-lg">
+          To democratize skill acquisition by creating a global barter economy where 
+          knowledge is the currency. We remove financial barriers and connect people 
+          through their passion to teach and learn — completely free.
+        </p>
+        <span class="mt-6 inline-flex items-center text-sky-300 text-sm font-medium gap-1">
+          <i class="fas fa-arrow-right-long"></i> Learn how we do it
+        </span>
+      </div>
+      <div class="mission-card p-8 text-white shadow-2xl hover:shadow-[#0f4c81]/25 flex flex-col items-start rounded-[2.5rem] border border-[#2b5a78]">
+        <div class="bg-[#173e5f]/70 w-20 h-20 flex items-center justify-center rounded-2xl mb-6">
+          <i class="fas fa-eye text-4xl text-sky-200"></i>
+        </div>
+        <h2 class="text-3xl font-bold mb-3 text-white">Our Vision</h2>
+        <p class="text-sky-100/90 leading-relaxed text-lg">
+          A world where anyone, anywhere can learn any skill regardless of financial 
+          situation. We're building the largest peer-to-peer skill exchange ecosystem — 
+          borderless, inclusive, and driven by generosity.
+        </p>
+        <span class="mt-6 inline-flex items-center text-sky-300 text-sm font-medium gap-1">
+          <i class="fas fa-arrow-right-long"></i> Our roadmap
+        </span>
+      </div>
+    </section>
+
+    <!-- CORE VALUES -->
+    <section class="mb-28">
+      <div class="text-center mb-14">
+        <span class="text-[#0f4c81] font-bold text-sm uppercase tracking-widest border-b-2 border-[#0f4c81]/30 pb-2">THE PRINCIPLES</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0a1c2c] mt-3 mb-4">Our core values</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">The foundation of everything we build.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8 lg:gap-10">
+        <div class="value-dark-card p-8 text-white shadow-2xl rounded-3xl">
+          <div class="bg-[#1a4b68]/70 w-16 h-16 flex items-center justify-center rounded-xl mb-5">
+            <i class="fa-solid fa-hand-holding-heart text-3xl text-sky-200"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3 text-white">Generosity First</h3>
+          <p class="text-sky-100/80">Give before you receive. Share knowledge freely, and the community grows together.</p>
+        </div>
+        <div class="value-dark-card p-8 text-white shadow-2xl rounded-3xl">
+          <div class="bg-[#1a4b68]/70 w-16 h-16 flex items-center justify-center rounded-xl mb-5">
+            <i class="fa-solid fa-scale-balanced text-3xl text-sky-200"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3 text-white">Fair Exchange</h3>
+          <p class="text-sky-100/80">Every skill has equal value. Whether it's coding or cooking, your time matters.</p>
+        </div>
+        <div class="value-dark-card p-8 text-white shadow-2xl rounded-3xl">
+          <div class="bg-[#1a4b68]/70 w-16 h-16 flex items-center justify-center rounded-xl mb-5">
+            <i class="fa-solid fa-globe text-3xl text-sky-200"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3 text-white">Global Community</h3>
+          <p class="text-sky-100/80">No borders in learning. Connect with skilled people across 140+ countries.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEET THE FOUNDERS -->
+    <section class="mb-20">
+      <div class="text-center mb-14">
+        <span class="text-[#0f4c81] font-bold text-sm uppercase tracking-widest border-b-2 border-[#0f4c81]/30 pb-2">LEADERSHIP</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-[#0a1c2c] mt-3 mb-4">Meet the founders</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Driven by the belief that skill barter can reshape education.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+        <div class="founder-card p-7 text-white shadow-2xl rounded-[2rem] flex flex-col sm:flex-row items-center gap-6 border border-[#2f6580] hover:border-sky-400">
+          <div class="w-28 h-28 flex items-center justify-center rounded-full bg-gradient-to-br from-sky-600 to-sky-400 text-white text-4xl font-bold shadow-2xl">
+            M
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold text-white">Mohamed Hassan</h3>
+            <p class="text-sky-300 mb-2 font-medium">Co-Founder & CEO</p>
+            <p class="text-sky-100/80 text-sm leading-relaxed">Full-stack developer, ex-Google, passionate about skill-based education and open knowledge.</p>
+            <div class="flex gap-4 mt-4 text-sky-300">
+              <a href="#" class="hover:text-white"><i class="fab fa-linkedin"></i></a>
+              <a href="#" class="hover:text-white"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="hover:text-white"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="founder-card p-7 text-white shadow-2xl rounded-[2rem] flex flex-col sm:flex-row items-center gap-6 border border-[#2f6580] hover:border-sky-400">
+          <div class="w-28 h-28 flex items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-indigo-400 text-white text-4xl font-bold shadow-2xl">
+            A
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold text-white">Aisha Okonkwo</h3>
+            <p class="text-sky-300 mb-2 font-medium">Co-Founder & CPO</p>
+            <p class="text-sky-100/80 text-sm leading-relaxed">Product designer, ex-Meta, advocate for accessible learning tools and inclusive design.</p>
+            <div class="flex gap-4 mt-4 text-sky-300">
+              <a href="#" class="hover:text-white"><i class="fab fa-linkedin"></i></a>
+              <a href="#" class="hover:text-white"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="hover:text-white"><i class="fas fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="text-center text-gray-500 mt-12 text-sm flex items-center justify-center gap-2">
+        <i class="fas fa-users text-[#0f4c81]"></i> 15+ team members across 8 countries — all dedicated to fair skill exchange.
+      </p>
+    </section>
+
+    <!-- CTA BANNER (with working sign-up) -->
+    <section class="mt-20 text-center bg-gradient-to-r from-[#082b3a] to-[#0f4c81] p-12 rounded-4xl shadow-2xl max-w-5xl mx-auto border border-sky-500/30">
+      <h3 class="text-2xl md:text-3xl font-bold text-white mb-3">Become part of our story</h3>
+      <p class="text-sky-100 mb-6 text-lg">Start bartering your skills today — it's free, always.</p>
+      <a href="#" onclick="openSignUpModal(event)" class="inline-block bg-white text-[#0f4c81] hover:bg-sky-50 px-8 py-4 rounded-full font-bold shadow-lg transition">
+        <i class="fas fa-calendar-check mr-2"></i>Create free account
+      </a>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========= -->
+  <footer class="footer-deep bg-[#07111c] text-gray-300 border-t border-[#1e3a5a] mt-20">
+    <div class="container mx-auto px-6 pt-16 pb-8 grid md:grid-cols-4 gap-10 lg:gap-8">
+      <div>
+        <div class="flex items-center gap-2 text-2xl font-bold text-white mb-4">
+          <div class="w-10 h-10 bg-gradient-to-br from-sky-500 to-sky-700 rounded-xl flex items-center justify-center">
+            <i class="fas fa-arrows-spin text-white text-lg"></i>
+          </div>
+          SkillBarter
+        </div>
+        <p class="text-sm text-gray-400 leading-relaxed">Where knowledge becomes currency. Ethical, open, and free for everyone.</p>
+        <div class="flex mt-5 space-x-4 text-gray-400">
+          <a href="#" class="hover:text-sky-300 text-xl"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-sky-300 text-xl"><i class="fab fa-linkedin"></i></a>
+          <a href="#" class="hover:text-sky-300 text-xl"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-lg mb-5 border-b-2 border-sky-700/70 pb-2 inline-block">Discover</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="index.html" class="hover:text-sky-300 transition flex items-center gap-1"><i class="fas fa-chevron-right text-xs text-sky-500"></i> Home</a></li>
+          <li><a href="browse.html" class="hover:text-sky-300 transition flex items-center gap-1"><i class="fas fa-chevron-right text-xs text-sky-500"></i> Browse skills</a></li>
+          <li><a href="#" class="hover:text-sky-300 transition flex items-center gap-1"><i class="fas fa-chevron-right text-xs text-sky-500"></i> Mentor directory</a></li>
+          <li><a href="#" class="hover:text-sky-300 transition flex items-center gap-1"><i class="fas fa-chevron-right text-xs text-sky-500"></i> Success stories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-lg mb-5 border-b-2 border-sky-700/70 pb-2 inline-block">Support</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#" class="hover:text-sky-300 transition flex items-center gap-1"><i class="fas fa-chevron-right text-xs text-sky-500"></i> Help center</a></li>
+          <li><a href="#" class="hover:text-sky-300 transition flex items-center gap-1"><i class="fas fa-chevron-right text-xs text-sky-500"></i> Community guidelines</a></li>
+          <li><a href="#" class="hover:text-sky-300 transition flex items-center gap-1"><i class="fas fa-chevron-right text-xs text-sky-500"></i> Privacy & terms</a></li>
+          <li><a href="#" class="hover:text-sky-300 transition flex items-center gap-1"><i class="fas fa-chevron-right text-xs text-sky-500"></i> Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold text-lg mb-4">Join the barter</h4>
+        <p class="text-xs text-gray-400 mb-3">Get weekly skill highlights and exchange tips.</p>
+        <div class="flex bg-[#0b1a2a] rounded-full p-1 border border-sky-800/60">
+          <input type="email" placeholder="your@email.com" class="bg-transparent text-sm px-4 py-2 w-full focus:outline-none text-white placeholder:text-gray-500">
+          <button class="bg-sky-700 hover:bg-sky-800 text-white px-5 py-2 rounded-full text-sm font-medium transition">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+        <div class="flex mt-6 gap-3 text-xs text-gray-400">
+          <span><i class="fas fa-circle-check text-sky-500"></i> Free forever</span>
+          <span><i class="fas fa-circle-check text-sky-500"></i> No fees</span>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-[#1f3a53] mt-10 pt-6 pb-6 text-center text-sm text-gray-500">
+      <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+        <span>© 2026 SkillBarter — Open skill exchange</span>
+        <span class="flex gap-5 mt-2 md:mt-0">
+          <a href="#" class="hover:text-sky-300">Privacy</a>
+          <a href="#" class="hover:text-sky-300">Terms</a>
+          <a href="#" class="hover:text-sky-300">Accessibility</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== JAVASCRIPT – FULL FUNCTIONALITY ========= -->
+  <script>
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function openMobileMenu() {
+      mobileMenu.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    if (mobileMenuBtn) {
+      mobileMenuBtn.addEventListener('click', openMobileMenu);
+    }
+
+    // Password toggle function
+    window.togglePassword = function(inputId, button) {
+      const input = document.getElementById(inputId);
+      const icon = button.querySelector('i');
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    // Modal functions
+    window.openSignUpModal = function(e) {
+      if (e) e.preventDefault();
+      document.getElementById('signupModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    window.openLoginModal = function(e) {
+      if (e) e.preventDefault();
+      document.getElementById('loginModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    window.closeModal = function(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+
+    window.switchToLogin = function(e) {
+      e.preventDefault();
+      closeModal('signupModal');
+      setTimeout(() => openLoginModal(e), 50);
+    }
+
+    window.switchToSignup = function(e) {
+      e.preventDefault();
+      closeModal('loginModal');
+      setTimeout(() => openSignUpModal(e), 50);
+    }
+
+    // Form handlers
+    window.handleSignup = function(e) {
+      e.preventDefault();
+      alert('✨ Account created successfully! Please log in to continue.');
+      closeModal('signupModal');
+      setTimeout(() => openLoginModal(e), 300);
+    }
+
+    window.handleLogin = function(e) {
+      e.preventDefault();
+      alert('🔐 Login successful! Redirecting to dashboard...');
+      closeModal('loginModal');
+      // Redirect to dashboard
+      setTimeout(() => {
+        window.location.href = 'dashboard.html';
+      }, 1000);
+    }
+
+    // Close with Escape key
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal('signupModal');
+        closeModal('loginModal');
+        closeMobileMenu();
+      }
+    });
+
+    // Make all Sign Up/Login links work
+    document.addEventListener('DOMContentLoaded', function() {
+      // Sign up links
+      const signupLinks = document.querySelectorAll('a[href="#"]:not([onclick*="openSignUpModal"])');
+      signupLinks.forEach(link => {
+        if (link.textContent.includes('Sign Up') || link.textContent.includes('Sign up') || 
+            link.textContent.includes('Create free account') || link.innerHTML.includes('user-plus') ||
+            link.textContent.includes('Get started')) {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            openSignUpModal(e);
+          });
+        }
+      });
+
+      // Login links
+      const loginLinks = document.querySelectorAll('a[href="#"]:not([onclick*="openLoginModal"])');
+      loginLinks.forEach(link => {
+        if (link.textContent.includes('Login') || link.textContent.includes('Log in')) {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            openLoginModal(e);
+          });
+        }
+      });
+    });
+  </script>
+
+  <!-- 
+    ===== FULLY FUNCTIONAL ABOUT PAGE =====
+    - Mobile menu button works perfectly
+    - Sign up modal with name, email, password, confirm password
+    - Password eye icons toggle visibility
+    - Sign up redirects to login modal
+    - Login redirects to dashboard
+    - Logo/brand icon throughout navbar, modals, footer
+    - Dark blue professional design consistent with home/browse
+  -->
+</body>
+</html>

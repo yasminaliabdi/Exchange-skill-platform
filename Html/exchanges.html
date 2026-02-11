@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Exchanges - SkillBarter</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/exchanges.js" defer></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav id="navbar" class="navbar"></nav>
+
+  <!-- Toast & Modal -->
+  <div id="toast" class="toast" style="display: none;"></div>
+  <div id="confirmModal" class="modal">
+    <div class="modal-content">
+      <h3 style="margin-bottom: 1rem;">⚠️ Confirm Action</h3>
+      <p id="modalMessage" style="margin-bottom: 2rem;"></p>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn btn-outline">Cancel</button>
+        <button id="modalConfirm" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Header -->
+    <div style="margin-top: 2rem; margin-bottom: 2rem;">
+      <h1 class="page-title">My Exchanges</h1>
+      <p style="color: #475569;">Track your skill exchange requests</p>
+    </div>
+
+    <!-- Tabs -->
+    <div style="display: flex; gap: 0.5rem; margin-bottom: 2rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem;">
+      <button id="tabReceived" class="btn btn-outline" style="border-bottom-left-radius: 0; border-bottom-right-radius: 0;">
+        <i class="fas fa-inbox"></i> Received
+      </button>
+      <button id="tabSent" class="btn btn-outline" style="border-bottom-left-radius: 0; border-bottom-right-radius: 0;">
+        <i class="fas fa-paper-plane"></i> Sent
+      </button>
+    </div>
+
+    <!-- Exchanges Container -->
+    <div id="exchangesContainer">
+      <!-- Loading State -->
+      <div class="text-center" style="padding: 3rem;">
+        <i class="fas fa-spinner fa-spin fa-3x" style="color: #1d4ed8;"></i>
+        <p style="margin-top: 1rem; color: #475569;">Loading exchanges...</p>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" style="display: none; text-align: center; padding: 4rem;">
+      <i class="fas fa-inbox fa-4x" style="color: #94a3b8; margin-bottom: 1rem;"></i>
+      <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">No exchanges yet</h3>
+      <p style="color: #64748b; margin-bottom: 1.5rem;">Browse skills and send your first exchange request!</p>
+      <a href="/browse.html" class="btn btn-large">
+        <i class="fas fa-search"></i> Browse Skills
+      </a>
+    </div>
+  </main>
+</body>
+</html>

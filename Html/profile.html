@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - SkillBarter</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/profile.js" defer></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav id="navbar" class="navbar"></nav>
+
+  <!-- Toast & Modal -->
+  <div id="toast" class="toast" style="display: none;"></div>
+  <div id="confirmModal" class="modal">
+    <div class="modal-content">
+      <h3 style="margin-bottom: 1rem;">⚠️ Confirm Action</h3>
+      <p id="modalMessage" style="margin-bottom: 2rem;"></p>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn btn-outline">Cancel</button>
+        <button id="modalConfirm" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container" style="max-width: 800px;">
+    <!-- Header -->
+    <div style="margin-top: 2rem; margin-bottom: 2rem;">
+      <h1 class="page-title">Profile Settings</h1>
+      <p style="color: #475569;">Manage your account information</p>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="card" style="padding: 2.5rem;">
+      <div style="display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; flex-wrap: wrap;">
+        <div class="skill-avatar" style="width: 80px; height: 80px; font-size: 2.5rem; background: linear-gradient(145deg, #2563eb, #38bdf8);">
+          ${window.app.currentUser?.name?.charAt(0).toUpperCase() || 'U'}
+        </div>
+        <div>
+          <h2 style="font-size: 1.8rem; margin-bottom: 0.2rem;">${window.app.currentUser?.name || 'User'}</h2>
+          <p style="color: #64748b;">${window.app.currentUser?.email || ''}</p>
+        </div>
+      </div>
+
+      <!-- Profile Form -->
+      <form id="profileForm">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="profileName" value="${window.app.currentUser?.name || ''}" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="profileEmail" value="${window.app.currentUser?.email || ''}" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Bio</label>
+          <textarea id="profileBio" rows="3" placeholder="Tell others about yourself, your skills, and what you're looking to learn...">${window.app.currentUser?.bio || ''}</textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Location</label>
+          <input type="text" id="profileLocation" value="${window.app.currentUser?.location || ''}" placeholder="City, Country">
+        </div>
+
+        <hr style="margin: 2rem 0; border: none; border-top: 1px solid #e2e8f0;">
+
+        <h3 style="margin-bottom: 1.5rem;">Change Password</h3>
+        
+        <div class="form-group">
+          <label class="form-label">Current Password</label>
+          <input type="password" id="currentPassword" placeholder="Enter current password">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">New Password</label>
+          <input type="password" id="newPassword" placeholder="Enter new password">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Confirm New Password</label>
+          <input type="password" id="confirmPassword" placeholder="Confirm new password">
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 2rem;">
+          <button type="button" class="btn btn-outline" id="logoutBtn">
+            <i class="fas fa-sign-out"></i> Logout
+          </button>
+          <button type="submit" class="btn" id="saveProfileBtn">
+            <i class="fas fa-save"></i> Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Account Actions -->
+    <div class="card" style="margin-top: 2rem; background: #fef2f2; border-color: #fee2e2;">
+      <h3 style="display: flex; align-items: center; gap: 0.5rem; color: #b91c1c; margin-bottom: 1rem;">
+        <i class="fas fa-triangle-exclamation"></i> Danger Zone
+      </h3>
+      <p style="margin-bottom: 1.5rem; color: #7f1d1d;">Permanently delete your account and all associated data. This action cannot be undone.</p>
+      <button id="deleteAccountBtn" class="btn" style="background: #dc2626;">
+        <i class="fas fa-trash-can"></i> Delete Account
+      </button>
+    </div>
+  </main>
+</body>
+</html>

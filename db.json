@@ -1,0 +1,106 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Mohamed Hassan",
+      "email": "m@example.com",
+      "password": "123456",
+      "bio": "Full-stack developer with 5 years experience. Love teaching React and Node.js.",
+      "location": "Cairo, Egypt",
+      "createdAt": 1709251200000
+    },
+    {
+      "id": 2,
+      "name": "Aisha Okonkwo",
+      "email": "aisha@skill.com",
+      "password": "123456",
+      "bio": "UI/UX Designer specialized in Figma and user research. Looking to learn web development.",
+      "location": "Lagos, Nigeria",
+      "createdAt": 1709337600000
+    },
+    {
+      "id": 3,
+      "name": "Carlos Mendez",
+      "email": "carlos@skill.com",
+      "password": "123456",
+      "bio": "Digital marketer. SEO and content strategy expert.",
+      "location": "Mexico City, Mexico",
+      "createdAt": 1709424000000
+    }
+  ],
+  "skills": [
+    {
+      "id": 1,
+      "userId": 1,
+      "title": "React.js Development",
+      "category": "Programming",
+      "description": "I can teach you React from scratch to advanced. We'll build a real project together. Looking for UI/UX or design skills in exchange.",
+      "image": "",
+      "availability": "Weekends",
+      "location": "Remote",
+      "createdAt": 1709251200000
+    },
+    {
+      "id": 2,
+      "userId": 2,
+      "title": "UI/UX Design (Figma)",
+      "category": "Design",
+      "description": "Learn Figma, wireframing, prototyping, and user research. I can help you design your portfolio or app.",
+      "image": "",
+      "availability": "Evenings (UTC+1)",
+      "location": "Remote",
+      "createdAt": 1709337600000
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "title": "Technical Writing",
+      "category": "Writing",
+      "description": "Documentation, blog posts, tutorials. I'll teach you how to write clear, engaging technical content.",
+      "image": "",
+      "availability": "Mondays",
+      "location": "Remote",
+      "createdAt": 1709424000000
+    },
+    {
+      "id": 4,
+      "userId": 3,
+      "title": "SEO & Content Marketing",
+      "category": "Marketing",
+      "description": "Learn how to rank on Google, keyword research, and content strategy.",
+      "image": "",
+      "availability": "Tuesdays & Thursdays",
+      "location": "Remote",
+      "createdAt": 1709510400000
+    }
+  ],
+  "exchanges": [
+    {
+      "id": 1,
+      "skillId": 1,
+      "senderId": 2,
+      "receiverId": 1,
+      "status": "pending",
+      "message": "Hi Mohamed! I'm a UI/UX designer and I'd love to learn React. I can teach you Figma in exchange. Let me know if you're interested!",
+      "createdAt": 1709596800000
+    },
+    {
+      "id": 2,
+      "skillId": 2,
+      "senderId": 1,
+      "receiverId": 2,
+      "status": "accepted",
+      "message": "Hi Aisha! I'm interested in learning UI/UX design. I can teach you React. Let's set up a time to chat!",
+      "createdAt": 1709683200000
+    },
+    {
+      "id": 3,
+      "skillId": 4,
+      "senderId": 1,
+      "receiverId": 3,
+      "status": "pending",
+      "message": "Hi Carlos! I need help with SEO for my blog. I can teach you React or technical writing in exchange.",
+      "createdAt": 1709769600000
+    }
+  ]
+}
